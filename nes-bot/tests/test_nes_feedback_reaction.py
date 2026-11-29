@@ -45,7 +45,7 @@ class ReactionFrameTests(unittest.TestCase):
         obs = observation()
         plan = SimpleNamespace(actions=SimpleNamespace(controls=[SimpleNamespace(x=0, orientation=2)]))
         with patch('nes_original.feedback.proposals', return_value=plan), \
-                patch('nes_original.feedback.time.perf_counter', side_effect=[0.0, seconds]):
+                patch('nes_original.feedback.time.perf_counter', side_effect=[0.0, 0.0, seconds, seconds]):
             controller.selector = lambda p: 0
             first = controller.command(obs)
         return controller, obs, first
@@ -82,7 +82,7 @@ class ReactionFrameTests(unittest.TestCase):
         picks = []
         controller.selector = lambda p: picks.append(p) or 0
         with patch('nes_original.feedback.proposals', side_effect=[plan, fresh]), \
-                patch('nes_original.feedback.time.perf_counter', side_effect=[0.0, 0.020, 0.0, 0.002]):
+                patch('nes_original.feedback.time.perf_counter', side_effect=[0.0, 0.0, 0.020, 0.020, 0.020, 0.0, 0.002, 0.022]):
             controller.command(obs)                           # late plan: one idle frame
             controller.command(obs)                           # first input frame: check
         return controller, picks
@@ -109,3 +109,32 @@ class ReactionFrameTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RealTimeChargeTests(unittest.TestCase):
+    """Compute outside the planning sites is charged as busy frames (the game never waits)."""
+    def test_uncharged_compute_makes_the_decision_land_late(self):
+        from unittest.mock import patch
+        controller = FeedbackController(tap_period=2, reaction_frames=0)
+        obs = observation()
+        plan = SimpleNamespace(actions=SimpleNamespace(controls=[SimpleNamespace(x=0, orientation=2)]))
+        controller.selector = lambda p: 0
+        # wrapper start 0, plan 0..0.0001 (in time), wrapper end 0.040: 40 ms of other work = 2 late frames
+        with patch('nes_original.feedback.proposals', return_value=plan), \
+                patch('nes_original.feedback.time.perf_counter', side_effect=[0.0, 0.0, 0.0001, 0.040]):
+            first = controller.command(obs)
+        self.assertEqual(first, 0)
+        self.assertEqual(controller.extra_idle_frames, 2)
+        self.assertEqual(controller.command(obs), 0)                 # still busy
+        self.assertEqual(controller.command(obs), int(Buttons.LEFT)) # decision lands 2 frames late
+
+    def test_fast_frames_are_free(self):
+        from unittest.mock import patch
+        controller = FeedbackController(tap_period=2, reaction_frames=0)
+        obs = observation()
+        plan = SimpleNamespace(actions=SimpleNamespace(controls=[SimpleNamespace(x=0, orientation=2)]))
+        controller.selector = lambda p: 0
+        with patch('nes_original.feedback.proposals', return_value=plan), \
+                patch('nes_original.feedback.time.perf_counter', side_effect=[0.0, 0.0, 0.001, 0.002]):
+            self.assertEqual(controller.command(obs), int(Buttons.LEFT))
+        self.assertEqual(controller.extra_idle_frames, 0)
