@@ -21,6 +21,10 @@ clearly allowed, ask Andre before building it.**
    hidden; reading faint pixels on glitched late-level palettes; up to 30 taps per second.
 6. **Results count only if replay-verified** (fresh exact replay from power-on). Numbers from before these fixes
    (PR #33 and the 1-frame delay) are upper bounds, not current results.
+7. **Real time (Andre, 2026-11-29).** The game never pauses or waits for the bot. All bot compute (planning, observation
+   parsing, audits) is measured and charged as frames in which the bot is busy: it sends neutral input and its finished
+   decision lands late (`FeedbackController.command`, `busy_frames` in the stats). Runs with `fixed_reaction=True`
+   (free planning) are upper bounds only.
 
 ## Fixed after the 2026-11-15 external audit
 

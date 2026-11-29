@@ -135,6 +135,10 @@ class FeedbackController:
         self.late_checks = self.late_replans = 0
         self.miss_log = []   # first 200 target misses with what happened to that piece
         self._trace = []
+        self._timed = 0.0          # compute seconds already charged inside this command()
+        self._carry = 0.0          # transition() seconds waiting to be charged with the next command()
+        self._deferred = None      # (frames left, buttons): a decision finished late, applied late
+        self.busy_frames = 0
         self._invalid_pose_key = self._invalid_pose_frame = None
         self._observation_wait_orientation = None
 
@@ -174,6 +178,30 @@ class FeedbackController:
         return int(Buttons.DOWN)
 
     def command(self,obs):
+        """Real-time wrapper: the game never waits for the bot. Compute not already charged by the
+        planning sites (observation parsing, audits, transitions) is charged here as frames in
+        which the bot is busy: it sees nothing, sends neutral, and its finished decision lands late."""
+        if self.fixed_reaction:
+            return self._command_boxed(obs)
+        if self._deferred is not None:
+            left,held = self._deferred
+            self.busy_frames += 1
+            self._deferred = None if left <= 1 else (left-1,held)
+            return held if left <= 1 else 0
+        start = time.perf_counter()
+        self._timed = 0.0
+        buttons = self._command_boxed(obs)
+        residual = time.perf_counter()-start-self._timed+self._carry
+        self._carry = 0.0
+        if residual > 1/FPS:
+            late = int(np.ceil(residual*FPS))-1
+            self._deferred = (late,buttons)
+            self.busy_frames += 1
+            self.extra_idle_frames += late
+            return 0
+        return buttons
+
+    def _command_boxed(self,obs):
         buttons = self._command(obs)
         if not self.hide_box:
             return buttons
@@ -216,6 +244,7 @@ class FeedbackController:
             plan = proposals(obs,self.rules,board_input=True)
             selected = self._select(obs,plan)
             elapsed = time.perf_counter()-start
+            self._timed += elapsed
             self.plans += 1
             self.planning_seconds += elapsed
             if _PLAN_LOG:
@@ -259,6 +288,7 @@ class FeedbackController:
                     self._trace.append(('replan',self.elapsed,bool(self.dropping),int(obs.x),int(obs.y),
                                         int(obs.orientation),int(target.x),int(target.orientation)))
                 elapsed = time.perf_counter()-start
+                self._timed += elapsed
                 self.plans += 1
                 self.planning_seconds += elapsed
                 if elapsed > 1/FPS and not self.fixed_reaction:
@@ -291,6 +321,7 @@ class FeedbackController:
                     self.late_replans += 1
                     self.start_plan(obs,fresh,self._select(obs,fresh))
                 elapsed = time.perf_counter()-start
+                self._timed += elapsed
                 self.planning_seconds += elapsed
                 if elapsed > 1/FPS and not self.fixed_reaction:
                     self.overruns += 1
@@ -455,6 +486,15 @@ class FeedbackController:
         return self.nonactive_input
 
     def transition(self,before,after):
+        if self.fixed_reaction:
+            return self._transition(before,after)
+        start = time.perf_counter()
+        try:
+            return self._transition(before,after)
+        finally:
+            self._carry += time.perf_counter()-start
+
+    def _transition(self,before,after):
         if after.phase == 1 and not after.over:
             if not self._active_pose_ready(after, preview=self.stage == 'observation_wait'):
                 self._wait_for_observation()
@@ -542,7 +582,7 @@ class FeedbackController:
 
     def stats(self):
         return dict(plans=self.plans,planning_seconds=self.planning_seconds,
-            planning_overruns=self.overruns,extra_idle_frames=self.extra_idle_frames,
+            planning_overruns=self.overruns,busy_frames=self.busy_frames,extra_idle_frames=self.extra_idle_frames,
             runtime_latency_charged=not self.fixed_reaction,target_misses=self.target_misses,
             first_frame=self.first_frame,first_frame_spawns=self.first_frame_spawns,
             proposal_board_differences=self.proposal_board_differences,
