@@ -295,6 +295,13 @@ def candidates(board,initial,level,tap_period,states,reaction):
     Same button schedule as nes.actions.enumerate_actions with `reaction` idle frames first,
     navigation48 and rotation period4. Duplicated final poses are kept.
     """
+    return candidates_at(board,initial,level,tap_period,states,reaction,0)
+
+
+@njit(cache=True)
+def candidates_at(board,initial,level,tap_period,states,reaction,start):
+    """candidates() for a schedule already `start` frames in (a replan continues the same
+    button schedule instead of restarting it, like ActionRules.start_frame)."""
     n = 0
     kind = KINDS[initial[2]]
     for target in range(19):
@@ -310,7 +317,7 @@ def candidates(board,initial,level,tap_period,states,reaction):
             failed = False
             frames = 0
             for f in range(reaction+48+160):
-                elapsed = f-reaction
+                elapsed = f-reaction+start
                 if elapsed<0:
                     buttons = 0
                 elif elapsed>=48:
