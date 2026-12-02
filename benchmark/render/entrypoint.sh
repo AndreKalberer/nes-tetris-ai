@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Real-time headless Mesen benchmark worker. One game at a time, 4 CPUs (planner cores 0,2,3 = mask 13, emulator core 1 = mask 2).
 # Env: SEEDS="53000 53001 ..." (games to play in order), MAX_FRAMES (default unlimited), GH_TOKEN (pushes results), DATA (default /data)
 # Everything lives on the persistent disk, so a restart resumes from the last 5-minute checkpoint (play2.py).

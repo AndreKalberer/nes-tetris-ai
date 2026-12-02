@@ -27,4 +27,4 @@ COPY nes-bot /app/nes-bot
 COPY benchmark/render /app/render
 RUN chmod +x /app/render/*.sh
 ENV PATH=/opt/venv/bin:$PATH
-CMD ["sh", "/app/render/entrypoint.sh"]
+CMD ["bash", "/app/render/entrypoint.sh"]
