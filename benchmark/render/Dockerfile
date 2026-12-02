@@ -1,7 +1,7 @@
 # Headless real-time Mesen benchmark worker (Render). Build context = repository root.
 FROM ubuntu:24.04 AS mesen
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git make build-essential clang \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git make build-essential clang zip unzip \
     libsdl2-dev dotnet-sdk-8.0 && rm -rf /var/lib/apt/lists/*
 RUN GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --branch 2.2.1 https://github.com/nesdev-org/mesence /src/mesence
 WORKDIR /src/mesence
