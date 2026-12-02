@@ -45,7 +45,7 @@ for SEED in $SEEDS; do
       --stall-rescue-primary-frames 8 --stall-grace-frames 2400 \
       --no-softdrop-levels $(seq 155 248) 250 251 252 254) > "$D/part$K.log" 2>&1
     [ -f "$D/DONE" ] && break
-    tail -n 30 "$D/part$K.log" > "$DATA/results/error-seed$SEED-part$K.log"
+    tail -n 30 "$D/part$K.log" | tee "$DATA/results/error-seed$SEED-part$K.log"
     if [ $(( $(date +%s) - t0 )) -lt 300 ]; then quick=$((quick+1)); else quick=0; fi
     log "seed $SEED part $K ended without finishing (quick fails $quick)"
     [ $quick -ge 3 ] && { log "stopping after 3 quick failures"; push; sleep 86400; exit 1; }
