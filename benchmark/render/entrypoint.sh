@@ -15,18 +15,18 @@ MAX_FRAMES=${MAX_FRAMES:-100000000}
 mkdir -p "$DATA/out" "$DATA/results" /opt/jit
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$DATA/worker.log"; }
 
-push() {  # push small result files to branch bench-results of the repo (retry on races with other workers)
+push() {  # push this worker's result files to its own branch bench-results-<first seed> (no races between workers)
   [ -n "$GH_TOKEN" ] || return 0
-  R="$DATA/pushrepo"
-  [ -d "$R/.git" ] || { git clone -q --depth 1 --branch bench-results "https://x-access-token:$GH_TOKEN@github.com/AndreKalberer/nes-tetris-ai" "$R" 2>/dev/null \
-      || { git init -q "$R" && git -C "$R" checkout -q -b bench-results && git -C "$R" remote add origin "https://x-access-token:$GH_TOKEN@github.com/AndreKalberer/nes-tetris-ai"; }; }
+  set -- $SEEDS; B="bench-results-$1"; R="$DATA/pushrepo-$B"
+  URL="https://x-access-token:$GH_TOKEN@github.com/AndreKalberer/nes-tetris-ai"
+  if [ ! -d "$R/.git" ]; then
+    git init -q "$R" && git -C "$R" checkout -q -b "$B" && git -C "$R" remote add origin "$URL"
+    git -C "$R" fetch -q --depth 1 origin "$B" 2>/dev/null && git -C "$R" reset -q --soft FETCH_HEAD
+  fi
   mkdir -p "$R/render-results"; cp -r "$DATA/results/." "$R/render-results/" 2>/dev/null
   git -C "$R" add -A render-results
-  git -C "$R" -c user.name=render-worker -c user.email=render-worker@users.noreply.github.com commit -q -m "render results $(date -u +%FT%TZ)" 2>/dev/null || return 0
-  for i in 1 2 3 4 5; do
-    git -C "$R" push -q origin bench-results 2>/dev/null && return 0
-    git -C "$R" pull -q --rebase origin bench-results 2>/dev/null; sleep $((RANDOM % 20 + 5))
-  done
+  git -C "$R" -c user.name=render-worker -c user.email=render-worker@users.noreply.github.com commit -q -m "render results $(date -u +%FT%TZ)" 2>/dev/null
+  for i in 1 2 3; do git -C "$R" push -q origin "HEAD:$B" 2>&1 | tail -n 2 && git -C "$R" ls-remote --exit-code origin "$B" >/dev/null && return 0; sleep 20; done
   log "push failed (will retry later)"
 }
 
