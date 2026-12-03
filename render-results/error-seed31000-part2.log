@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/app/render/play2.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "/app/nes-bot/nes_original/endurance.py", line 306, in main
+    rows = evaluate(output/'cases', seeds=args.seeds, runtime=True, config=config,
+                    max_frames=args.max_frames, target_level=args.target_level, game_factory=factory,
+    ...<6 lines>...
+                    stall_rescue_primary_frames=args.stall_rescue_primary_frames,
+                    stop_on_success=args.stop_on_success)
+  File "/app/render/play2.py", line 102, in evaluate
+    game = game_factory()
+  File "/app/nes-bot/nes_original/endurance.py", line 267, in factory
+    game = JournaledGame(role)
+  File "/app/nes-bot/nes_original/endurance.py", line 164, in __init__
+    super().__init__(executable=args.mesen, session_root=output/'reference-sessions',
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     affinity=args.emulator_cpu_mask, action_timeout=60,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+                     transport=(args.verification_transport or args.transport)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        if role=='verification' else args.transport)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/render/play2.py", line 25, in _init_resume
+    _init(self, *a, **k)
+    ~~~~~^^^^^^^^^^^^^^^
+  File "/app/nes-bot/nes_original/mesen.py", line 341, in __init__
+    raise ValueError('Initialize the dedicated portable build once before using the reference adapter')
+ValueError: Initialize the dedicated portable build once before using the reference adapter
