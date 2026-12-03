@@ -30,6 +30,23 @@ push() {  # push this worker's result files to its own branch bench-results-<fir
   log "push failed (will retry later)"
 }
 
+# Verify-only mode: VERIFY_SEED=N replays the proof on branch bench-results-N with this image's Mesen, then pushes the report there.
+if [ -n "$VERIFY_SEED" ]; then
+  SEEDS=$VERIFY_SEED; D="$DATA/out/seed$VERIFY_SEED"; mkdir -p "$D"; INP="$D/seed-$VERIFY_SEED.json"
+  log "verify-only seed $VERIFY_SEED; mesen $(sha256sum $MESEN | cut -c1-16) core $(sha256sum /opt/mesen/MesenCore.so | cut -c1-16)"
+  if [ ! -f "$INP" ]; then
+    rm -rf "$DATA/vo"; git clone -q --depth 1 -b "bench-results-$VERIFY_SEED" "https://x-access-token:$GH_TOKEN@github.com/AndreKalberer/nes-tetris-ai" "$DATA/vo"
+    gunzip -c "$DATA/vo/render-results/seed-$VERIFY_SEED-inputs.json.gz" > "$INP"
+    cp -r "$DATA/vo/render-results/." "$DATA/results/"  # keep every file already on the branch
+  fi
+  until [ -f "$DATA/results/seed-$VERIFY_SEED-verify/report.json" ]; do
+    (cd /app && VRESUME="$D/vresume" MESEN_EXE="$MESEN" NES_MESEN_EXE="$MESEN" python "$PF/verify_resume.py" "$INP" "$DATA/results/seed-$VERIFY_SEED-verify" 0) >> "$DATA/results/seed-$VERIFY_SEED-verify.log" 2>&1 || sleep 30
+    tail -n 5 "$DATA/results/seed-$VERIFY_SEED-verify.log"
+    vt=$((${vt:-0}+1)); [ $vt -ge 5 ] && break
+  done
+  push; log "seed $VERIFY_SEED verify-only finished"; log "all seeds done; idle (shut this service down)"; sleep infinity
+fi
+
 # Status line every 5 min in the Render log (status.sh).
 ( sleep 60; while true; do bash "$PF/status.sh"; sleep 300; done ) &
 ( while true; do sleep 1800; bash "$PF/status.sh" > "$DATA/results/status-$(hostname).txt" 2>&1; for s in $SEEDS; do [ -f "$DATA/out/seed$s/live.json" ] && cp "$DATA/out/seed$s/live.json" "$DATA/results/live-$s.json"; done; push; done ) &
