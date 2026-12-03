@@ -30,6 +30,8 @@ push() {  # push small result files to branch bench-results of the repo (retry o
   log "push failed (will retry later)"
 }
 
+# Progress line every 5 min in the Render log: last checkpoint (inputs = frames since power-on, peak level) + CPU load.
+( while true; do sleep 300; for s in $SEEDS; do m="$DATA/out/seed$s/ckpt/meta.json"; [ -f "$m" ] && echo "$(date -u +%FT%TZ) progress seed $s $(python -c "import json;d=json.load(open('$m'));print('frames',d['inputs'],'placements',d['placements'],'peak_level',d['peak_level'],'ckpt',d['time_utc'])") load $(cut -d' ' -f1-3 /proc/loadavg)"; done; done ) &
 ( while true; do sleep 1800; for s in $SEEDS; do [ -f "$DATA/out/seed$s/live.json" ] && cp "$DATA/out/seed$s/live.json" "$DATA/results/live-$s.json"; done; push; done ) &
 
 for SEED in $SEEDS; do
