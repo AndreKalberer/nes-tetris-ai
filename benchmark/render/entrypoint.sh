@@ -38,7 +38,7 @@ for SEED in $SEEDS; do
   while [ ! -f "$D/DONE" ]; do
     K=1; while [ -e "$D/part$K" ]; do K=$((K+1)); done
     log "seed $SEED part $K start"; t0=$(date +%s)
-    (cd /app && python "$PF/play2.py" --output "$D/part$K" --mesen "$MESEN" --jit-deps /opt/jit \
+    (cd /app && python "$PF/play3.py" --output "$D/part$K" --mesen "$MESEN" --jit-deps /opt/jit \
       --selector tuned-crash-map --weights dellacherie --beam 5 --reaction-frames 0 --late-plan retarget \
       --alt-weights "$W/v8-wide154.json" --seeds "$SEED" --endless --max-frames "$MAX_FRAMES" --process-timeout 1209600 \
       --zone-weights "$W/nosingles-156-158.json" --zone-levels 300 300 --zone-ban 2 --zone-expect 4 \
@@ -58,7 +58,11 @@ for SEED in $SEEDS; do
   cp "$CASE" "$DATA/results/seed-$SEED-case.json"; gzip -c "$INP" > "$DATA/results/seed-$SEED-inputs.json.gz"
   # Replay from power-on in a fresh emulator; the game only counts if this passes.
   log "seed $SEED replay verification start"
-  (cd /app && python -m nes_original.verify_batch "$INP" --workers 1 --cpu-masks 1 --mesen "$MESEN" --output "$DATA/results/seed-$SEED-verify" ) > "$DATA/results/seed-$SEED-verify.log" 2>&1
+  # verify_resume.py = verify_batch's exact check, with checkpoints so a restart doesn't lose hours.
+  until [ -f "$DATA/results/seed-$SEED-verify/report.json" ]; do
+    (cd /app && VRESUME="$D/vresume" MESEN_EXE="$MESEN" NES_MESEN_EXE="$MESEN" python "$PF/verify_resume.py" "$INP" "$DATA/results/seed-$SEED-verify" 0) >> "$DATA/results/seed-$SEED-verify.log" 2>&1 || sleep 30
+    vt=$((${vt:-0}+1)); [ $vt -ge 5 ] && break
+  done; vt=0
   tail -n 5 "$DATA/results/seed-$SEED-verify.log" | tee -a "$DATA/worker.log"
   push; log "seed $SEED finished"
 done

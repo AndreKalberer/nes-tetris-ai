@@ -1,13 +1,14 @@
--- Copy of nes_original/mesen_bridge.lua for long uncapped runs, plus pause/resume:
+-- Copy of nes_original/mesen_bridge.lua (main 34e1db4, screen-read NEXT box) plus pause/resume for one long game:
 -- "S actsave B" applies input B like "action", then saves an emulator snapshot (checkpoint.mss) so a
--- killed game can continue later; MESEN_BRIDGE_LOAD loads such a snapshot at power-on.
--- Game RAM is never written; the full controller input log from power-on is kept, so any game
--- can still be checked by a fresh exact replay from power-on with the original bridge.
+-- killed game can continue; MESEN_BRIDGE_LOAD loads such a snapshot at power-on.
+-- Game RAM is never written. The full input log from power-on is kept and checked afterwards by a fresh
+-- exact replay from power-on with the ORIGINAL bridge (verify_batch.py).
+-- Trusted local MesenCE bridge: controller inputs and read-only instrumentation.
 -- The Python-generated entry script defines MESEN_BRIDGE_ROOT/TIMEOUT.
 -- No game RAM writes, ROM patches, save-state restores, or frame skipping.
 local root = assert(MESEN_BRIDGE_ROOT)
 local timeout = MESEN_BRIDGE_TIMEOUT or 30
-local sequence = MESEN_BRIDGE_SEQ0 or 0
+local sequence = 0
 local stopped = false
 local lastCommand = -1
 local pipeIn, pipeOut = nil, nil
@@ -37,6 +38,7 @@ local function armSave()
     os.remove(root .. "checkpoint.mss"); assert(os.rename(root .. "checkpoint.mss.tmp", root .. "checkpoint.mss"))
   end, emu.callbackType.exec, 0x0000, 0xFFFF)
 end
+
 
 local function publish(name, data)
   local temporary = root .. name .. ".tmp"
@@ -68,6 +70,23 @@ local function capture(command)
   publish("capture.json", string.format('{"sequence":%d,"command":%d,"pixels":%d}', sequence, command, #pixels))
 end
 
+-- What a player can see in the NEXT box: lit/dark samples of the last completed frame
+-- (the picture on screen), every pixel of x=192..223, y=112..143. Read from the rendered
+-- image, not from RAM, so it lags RAM by the real render delay and is blank while the box
+-- is hidden with Select. "Lit" = not (near) black; at glitched late-level palettes a block
+-- may be only a faint highlight pixel.
+local function previewSamples()
+  local bits = {}
+  for y = 112, 143 do
+    for x = 192, 223 do
+      local c = emu.getPixel(x, y)
+      local sum = ((c >> 16) & 255) + ((c >> 8) & 255) + (c & 255)
+      bits[#bits + 1] = sum > 12 and "1" or "0"
+    end
+  end
+  return table.concat(bits)
+end
+
 emu.addEventCallback(function()
   if stopped then return end
   sequence = sequence + 1
@@ -77,8 +96,9 @@ emu.addEventCallback(function()
   end
   local s = emu.getState()
   local request = string.format(
-    '{"sequence":%d,"ram_hex":"%s","pc":%d,"cpu_cycle":%d,"video_frame":%d,"ppu_scanline":%d,"ppu_cycle":%d}',
-    sequence, table.concat(values), s["cpu.pc"], s["cpu.cycleCount"], s["frameCount"], s["ppu.scanline"], s["ppu.cycle"])
+    '{"sequence":%d,"ram_hex":"%s","pc":%d,"cpu_cycle":%d,"video_frame":%d,"ppu_scanline":%d,"ppu_cycle":%d,"preview":"%s"}',
+    sequence, table.concat(values), s["cpu.pc"], s["cpu.cycleCount"], s["frameCount"], s["ppu.scanline"], s["ppu.cycle"],
+    previewSamples())
   if pipeOut then pipeOut:write(request .. "\n"); pipeOut:flush()
   else publish("request.json", request) end
   local deadline = os.time() + timeout

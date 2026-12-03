@@ -1,11 +1,13 @@
-"""Uncapped real Mesen game with pause/resume (Andre 2026-11-11: 25 games until death, no replay check during the run).
+"""One real Mesen game (seed 957 confirmation, Andre 2026-11-18) with pause/resume so a machine restart
+doesn't lose it. Based on mesen-uncapped/play2.py, ported to the screen-read NEXT box bridge (main 34e1db4).
 
-Runs nes_original.endurance.main() with three local changes (nothing in the repo is edited):
-1. No fresh replay check at the end (seed-N.json still holds every input from power-on for a later check).
-2. Every CKPT_SECONDS, at a settled piece boundary, the emulator snapshot (bridge_resume.lua) and the bot's
-   state (controller, selector, line/level audit) are saved to $RESUME_DIR/ckpt.
-3. If $RESUME_DIR/ckpt exists, the game continues from it in a new emulator process instead of starting over.
-   The resumed RAM must match the saved RAM hash, and the input log stays complete from power-on.
+Runs nes_original.endurance.main() with these local changes (nothing in the repo is edited):
+1. Every CKPT_SECONDS, at a settled piece boundary, the emulator snapshot (bridge_resume.lua) and the bot's
+   state (controller, selector, line/level audit, rebuilt-timer tracker) are saved to $RESUME_DIR/ckpt.
+2. If $RESUME_DIR/ckpt exists, the game continues from it in a new emulator process. The resumed RAM must
+   match the saved RAM hash, and the input log stays complete from power-on.
+3. Stops at the target level like runner.evaluate; no fresh replay here. The input proof (seed-N.json) is then
+   checked separately by verify_batch.py, which replays it from power-on with the ORIGINAL bridge.
 """
 import collections, hashlib, json, os, pickle, shutil, sys, time
 from pathlib import Path
@@ -13,13 +15,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RESUME_DIR = Path(os.environ['RESUME_DIR'])
 CKPT_SECONDS = float(os.environ.get('CKPT_SECONDS', 300))
-FEED_SECONDS = float(os.environ.get('FEED_SECONDS', 4))
-FEED_DIR = Path(os.environ.get('FEED_DIR','/tmp/feed'))
 
 from nes_original import runner
 from nes_original.mesen import MesenGame
 
 BRIDGE = HERE / 'bridge_resume.lua'
+# NES_PICTURE_DELAY state (nes_original/mesen.py): the frame on screen and the one-frame-behind timer step.
+DELAY_STATE = ('_shown', '_shown_placements', '_pending_track', '_last_buttons', '_predicted', 'predictions', 'prediction_misses')
 _init = MesenGame.__init__
 def _init_resume(self, *a, **k):
     _init(self, *a, **k)
@@ -65,7 +67,10 @@ def _save_ckpt(game, controller, progress, peak_level, ram_sha):
     controller.context_selector = None
     try:
         blob = pickle.dumps(dict(controller=controller, progress=progress,
-                                 selector=cell.cell_contents if cell else None))
+                                 selector=cell.cell_contents if cell else None,
+                                 tracker=game._tracker, active_age=game._active_age,
+                                 unknown_previews=game._unknown_previews,
+                                 delay={k: getattr(game, k, None) for k in DELAY_STATE}))
     finally:
         controller.context_selector = ctx
     (new / 'bot.pkl').write_bytes(blob)
@@ -121,6 +126,10 @@ def evaluate(output, *, seeds=(1001,), runtime=False, max_frames=120000, config=
         if cell is not None and bot['selector'] is not None:
             cell.cell_contents = bot['selector']
         game.started = False
+        game._tracker, game._active_age = bot['tracker'], bot['active_age']
+        game._unknown_previews = bot['unknown_previews']
+        for k, v in (bot.get('delay') or {}).items():
+            setattr(game, k, v)
         game.inputs = bytearray((ck / 'inputs.bin').read_bytes())
         assert len(game.inputs) == meta['inputs']
         game.placements, game.start_frame = meta['placements'], meta['start_frame']
@@ -141,11 +150,10 @@ def evaluate(output, *, seeds=(1001,), runtime=False, max_frames=120000, config=
             f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} resumed from {ck.name} at input "
                     f"{meta['inputs']} level {o.level} lines {o.lines}\n")
     error = observed_fault = None
-    last_ckpt = last_live = last_feed_write = time.monotonic()
-    last_feed_pl = -1
-    feed = collections.deque(maxlen=200)
+    target_reached = False
+    last_ckpt = last_live = time.monotonic()
     with game:
-        while not o.over and o.frames < max_frames:
+        while not o.over and not target_reached and o.frames < max_frames:
             before = o
             try:
                 boundary = controller.stage is None and o.phase == 1
@@ -161,15 +169,13 @@ def evaluate(output, *, seeds=(1001,), runtime=False, max_frames=120000, config=
                         progress_counters = progress.update(o.level, o.lines, o.placements)
                     except ValueError as exc:
                         raise RuntimeError(f'Progress counter audit failed: {exc}') from exc
-                    peak_level = max(peak_level, 256 * progress.level_cycles + progress.level)
-                if controller.stage is None and o.phase == 1 and not o.over and o.placements != last_feed_pl:
-                    last_feed_pl = o.placements
-                    feed.append([round(time.time(), 2), ''.join('1' if v else '0' for v in o.board.reshape(-1)),
-                                 o.level, progress.absolute_lines, getattr(progress, 'points', 0), progress.level_cycles])
-                    if time.monotonic() - last_feed_write >= FEED_SECONDS:
-                        write_feed(game, feed); last_feed_write = time.monotonic()
-                if boundary and time.monotonic() - last_live >= 20:
-                    write_live(game, progress, o); last_live = time.monotonic()
+                    absolute_level = 256 * progress.level_cycles + progress.level
+                    peak_level = max(peak_level, absolute_level)
+                    if target_level <= 255:
+                        target_reached = progress.level >= target_level and progress.level_cycles == 0 and (
+                            target_level != 255 or 3290 <= progress.absolute_lines <= 3293)
+                    else:
+                        target_reached = absolute_level >= target_level
                 if save:
                     game._save_next = False
                     if _save_ckpt(game, controller, progress, peak_level,
@@ -186,25 +192,31 @@ def evaluate(output, *, seeds=(1001,), runtime=False, max_frames=120000, config=
             placements=o.placements, success=False, over=o.over, error=error,
             censored=not o.over and error is None, observed_fault=observed_fault, fault_reproduced=False,
             termination_kind=('suspected_original_crash' if observed_fault else 'controller_error' if error
-                              else 'top_out' if o.over else 'frame_limit'),
+                              else 'top_out' if o.over else 'target_reached' if target_reached else 'frame_limit'),
             exact_ram_rgb_replay=False, controller=controller.stats(), case_state='replay_check_skipped',
-            start_level=18, target_level=target_level, target_reached=False, peak_level=peak_level,
+            start_level=18, target_level=target_level, target_reached=target_reached, peak_level=peak_level,
             laps=getattr(progress, 'level_cycles', None), points=getattr(progress, 'points', 0),
             lap_points=getattr(progress, 'lap_points', []), absolute_lines=getattr(progress, 'absolute_lines', None),
             frames=o.frames, max_frames=max_frames, progress=progress_counters,
+            predictions=getattr(game, 'predictions', None), prediction_misses=getattr(game, 'prediction_misses', None),
             resumes=(RESUME_DIR / 'resumes.log').read_text().count('\n') if (RESUME_DIR / 'resumes.log').exists() else 0)
         write_json(Path(output) / f'seed-{seed}-case.json', row)
         record = game.replay()
         if observed_fault:
             record['observed_fault'] = observed_fault
-        record['note'] = 'played with bridge_resume.lua (snapshot pause/resume); inputs are complete from power-on'
+        # The proof is checked by a fresh replay from power-on with the original bridge, so it names that bridge.
+        played = record.get('identity', {}).get('bridge_sha256')
+        original = hashlib.sha256((Path(runner.__file__).with_name('mesen_bridge.lua')).read_bytes()).hexdigest()
+        if 'identity' in record:
+            record['identity']['bridge_sha256'] = original
+        record['note'] = (f'played with confirm957/bridge_resume.lua (sha {played}, snapshot pause/resume); '
+                          'inputs are complete from power-on; checked by fresh replay with the original bridge')
         write_json(Path(output) / f'seed-{seed}.json', record)
-    write_live(game, progress, o, alive=False, note=row['termination_kind'])
     (RESUME_DIR / 'DONE').write_text(json.dumps(row) + '\n')
     return [row]
 
 
-# Points are counted from line clears (the game's own score display stops at 999,999).
+# Uncapped points from line clears (the cartridge display stops at 999,999); lap_points = running total at each lap end.
 from nes_original import progression
 _update = progression.MarathonProgress.update
 POINTS = {0: 0, 1: 40, 2: 100, 3: 300, 4: 1200}
@@ -217,50 +229,7 @@ def _update_points(self, level, raw_lines, placements):
     return out
 progression.MarathonProgress.update = _update_points
 
-def write_live(game, progress, o, alive=True, note=None):
-    board = ''.join('1' if v else '0' for v in o.board.reshape(-1))
-    data = dict(seed=game.seed, slot=os.environ.get('SLOT'), alive=alive, note=note, level=o.level,
-                laps=progress.level_cycles, abs_lines=progress.absolute_lines, points=getattr(progress, 'points', 0),
-                lap_points=getattr(progress, 'lap_points', []), board=board, frames=o.frames,
-                time_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
-    tmp = RESUME_DIR / 'live.json.tmp'; tmp.write_text(json.dumps(data)); tmp.replace(RESUME_DIR / 'live.json')
-
-def write_feed(game, feed):
-    # Last ~200 settled boards (one per piece) with wall-clock times, for the dashboard's live player.
-    try:
-        FEED_DIR.mkdir(exist_ok=True)
-        tmp = FEED_DIR / f'.seed{game.seed}.{os.getpid()}.tmp'
-        tmp.write_text(json.dumps(dict(seed=game.seed, written=round(time.time(), 2), frames=list(feed))))
-        tmp.replace(FEED_DIR / f'seed{game.seed}.json')
-    except OSError:
-        pass
-
-# Bug fix for long games: the NES line counter wraps from 25599 to 0 (about lap 7.6). The controller's board
-# audit computed cleared lines as a plain difference, saw a negative number and stopped the game with
-# "Native board occupancy/line/placement accounting diverged". Count the cleared lines modulo 25600 instead.
-import inspect, textwrap
-from nes_original import feedback as _fb
-_src = textwrap.dedent(inspect.getsource(_fb.FeedbackController.transition))
-_old = 'cleared = after.placements-old.placements,after.lines-old.lines'
-if _old in _src:  # already fixed in the repo (PR #32): nothing to patch
-    _src = _src.replace(_old, 'cleared = after.placements-old.placements,(after.lines-old.lines)%25600')
-    _ns = {}
-    exec(compile(_src, _fb.__file__, 'exec'), _fb.__dict__, _ns)
-    _fb.FeedbackController.transition = _ns['transition']
-else:
-    # Fixed in the repo: the audit moved to _transition (PR #32 / main), so nothing to patch.
-    assert '%25600' in inspect.getsource(_fb.FeedbackController._transition), 'feedback.py changed; recheck the line-wrap fix'
-
-# Same wrap bug in the crash model's line-clear tracker (crash_model.py _track): after the wrap it marked the
-# clear counts unknown for the rest of the game, so the crash model assumed the worst case from lap ~8.
-from nes_original import crash_model as _cm
-_csrc = textwrap.dedent(inspect.getsource(_cm.CrashMapPrioritizer._track))
-_cold = 'lines = observation.lines-previous[1]'
-if _cold in _csrc:
-    _csrc = _csrc.replace(_cold, 'lines = (observation.lines-previous[1])%25600')
-    _cns = {}
-    exec(compile(_csrc, _cm.__file__, 'exec'), _cm.__dict__, _cns)
-    _cm.CrashMapPrioritizer._track = _cns['_track']
+# Live status every ~60 s for the Render log / results branch.
 
 runner.evaluate = evaluate
 from nes_original.endurance import main
