@@ -614,3 +614,37 @@
 12551s input 2050000
 12551s checkpoint at input 2050001
 12582s input 2055000
+12614s input 2060000
+12614s checkpoint at input 2060001
+12645s input 2065000
+12676s input 2070000
+12676s checkpoint at input 2070001
+12706s input 2075000
+12738s input 2080000
+12738s checkpoint at input 2080001
+12769s input 2085000
+12800s input 2090000
+12800s checkpoint at input 2090001
+12831s input 2095000
+12862s input 2100000
+12862s checkpoint at input 2100001
+12893s input 2105000
+12924s input 2110000
+12924s checkpoint at input 2110001
+12955s input 2115000
+12986s input 2120000
+12986s checkpoint at input 2120001
+13017s input 2125000
+13047s input 2130000
+13047s checkpoint at input 2130001
+13076s input 2135000
+13107s input 2140000
+13107s checkpoint at input 2140001
+13139s input 2145000
+13170s input 2150000
+13170s checkpoint at input 2150001
+13201s input 2155000
+13233s input 2160000
+13233s checkpoint at input 2160001
+13264s input 2165000
+{"proof": "/data/out/seed4477/part1/cases/seed-4477.json", "verified": true, "level": 61, "result": {"level": 61, "lines": 24877, "score": 999999, "placements": 62226, "frames": 2162861, "over": true}, "placements": 62226, "wall_seconds": 13280.687863826752}
