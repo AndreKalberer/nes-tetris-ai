@@ -26,7 +26,7 @@ push() {  # push this worker's result files to its own branch bench-results-<fir
   mkdir -p "$R/render-results"; cp -r "$DATA/results/." "$R/render-results/" 2>/dev/null
   git -C "$R" add -A render-results
   git -C "$R" -c user.name=render-worker -c user.email=render-worker@users.noreply.github.com commit -q -m "render results $(date -u +%FT%TZ)" 2>/dev/null
-  for i in 1 2 3; do git -C "$R" push -q origin "HEAD:$B" 2>&1 | tail -n 2 && git -C "$R" ls-remote --exit-code origin "$B" >/dev/null && return 0; sleep 20; done
+  for i in 1 2 3; do git -C "$R" push -q origin "HEAD:$B" && return 0; sleep 20; done
   log "push failed (will retry later)"
 }
 
