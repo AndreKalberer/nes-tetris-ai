@@ -9,6 +9,9 @@ export PYTHONPATH="$NES" FEED_DIR="$DATA/feed" CKPT_SECONDS=300
 export NES_SPAWN_PREDICT=1 NES_HIDE_BOX=1 NES_FIRST_FRAME=1 NES_PICTURE_DELAY=1 NES_BLIND_FIRST=1 NES_SPAWN_SETTLE=1
 export NES_RISK_BUDGET=17:.9,14:.5 NUMBA_CACHE_DIR="$DATA/numba-cache" NUMBA_NUM_THREADS=3
 MAX_FRAMES=${MAX_FRAMES:-100000000}
+# Real Mesen seeds are menu-wait frames (0..32766). A SEEDS_FILE in the image overrides SEEDS.
+[ -n "$SEEDS_FILE" ] && [ -f "$PF/$SEEDS_FILE" ] && SEEDS=$(cat "$PF/$SEEDS_FILE")
+[ "$MAX_FRAMES" = 200000 ] && [ -f "$PF/seeds-test.txt" ] && SEEDS=$(cat "$PF/seeds-test.txt")
 mkdir -p "$DATA/out" "$DATA/results" /opt/jit
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$DATA/worker.log"; }
 
