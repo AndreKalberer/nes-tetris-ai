@@ -16,6 +16,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git libsdl2-2.0-0 dotnet-runtime-8.0 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=mesen /opt/mesen /opt/mesen
+# First run unpacks MesenCore.so / MesenNesDB.txt next to the executable; then reset the portable profile to {}.
+RUN cd /opt/mesen && (timeout 60 ./Mesen --testRunner --timeout=3 > /tmp/mesen-init.log 2>&1 || true) \
+    && echo '{}' > settings.json && ls /opt/mesen && test -f MesenCore.so && test -f MesenNesDB.txt
 RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh \
     && uv venv --python 3.13 /opt/venv \
     && uv pip install --python /opt/venv/bin/python numpy==2.2.6 numba==0.68.0 llvmlite==0.50.0
