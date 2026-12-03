@@ -590,3 +590,13 @@
 19723s input 1970000
 19723s checkpoint at input 1970001
 19770s input 1975000
+19821s input 1980000
+19821s checkpoint at input 1980001
+19872s input 1985000
+19923s input 1990000
+19923s checkpoint at input 1990001
+19975s input 1995000
+20026s input 2000000
+20026s checkpoint at input 2000001
+20077s input 2005000
+{"proof": "/data/out/seed1372/part1/cases/seed-1372.json", "verified": true, "level": 189, "result": {"level": 189, "lines": 23033, "score": 999999, "placements": 57620, "frames": 2008062, "over": true}, "placements": 57620, "wall_seconds": 20123.247876167297}

@@ -1,0 +1,15 @@
+{
+  "proof": "/data/out/seed1372/part1/cases/seed-1372.json",
+  "verified": true,
+  "level": 189,
+  "result": {
+    "level": 189,
+    "lines": 23033,
+    "score": 999999,
+    "placements": 57620,
+    "frames": 2008062,
+    "over": true
+  },
+  "placements": 57620,
+  "wall_seconds": 20123.247876167297
+}
