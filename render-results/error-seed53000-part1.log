@@ -1,5 +1,26 @@
-Traceback (most recent call last):
-  File "/app/render/play2.py", line 251, in <module>
-    assert '%25600' in _src, 'feedback.py changed; recheck the line-wrap fix'
-           ^^^^^^^^^^^^^^^^
-AssertionError: feedback.py changed; recheck the line-wrap fix
+usage: endurance [-h] --output OUTPUT --mesen MESEN --jit-deps JIT_DEPS
+                 [--seeds SEEDS [SEEDS ...]] [--target-level TARGET_LEVEL]
+                 [--endless] [--max-frames MAX_FRAMES] [--cpu-mask CPU_MASK]
+                 [--emulator-cpu-mask EMULATOR_CPU_MASK]
+                 [--process-timeout PROCESS_TIMEOUT] [--no-softdrop-at-1g]
+                 [--no-softdrop-levels [NO_SOFTDROP_LEVELS ...]]
+                 [--nonactive-input {neutral,down,left,right}]
+                 [--stall-rescue-input {neutral,down,left,right,a,b}]
+                 [--stall-rescue-after STALL_RESCUE_AFTER]
+                 [--stall-rescue-fallback {neutral,down,left,right,a,b}]
+                 [--stall-rescue-primary-frames STALL_RESCUE_PRIMARY_FRAMES]
+                 [--transport {pipe,pipe-blocking,file}]
+                 [--verification-transport {pipe,pipe-blocking,file}]
+                 [--stop-on-success] [--selector {tuned,tuned-crash-map}]
+                 [--weights WEIGHTS] [--beam BEAM]
+                 [--zone-weights ZONE_WEIGHTS]
+                 [--zone-levels ZONE_LEVELS ZONE_LEVELS]
+                 [--trace-levels TRACE_LEVELS TRACE_LEVELS]
+                 [--extra-zone EXTRA_ZONE [EXTRA_ZONE ...]]
+                 [--zone-ban ZONE_BAN] [--zone-expect ZONE_EXPECT]
+                 [--expect EXPECT] [--reaction-frames REACTION_FRAMES]
+                 [--late-plan {replan,keep,retarget}]
+                 [--alt-weights ALT_WEIGHTS]
+                 [--alt-levels ALT_LEVELS [ALT_LEVELS ...]]
+                 [--stall-grace-frames STALL_GRACE_FRAMES]
+endurance: error: Pass distinct genuine menu waits0..32766
