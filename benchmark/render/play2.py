@@ -248,7 +248,8 @@ if _old in _src:  # already fixed in the repo (PR #32): nothing to patch
     exec(compile(_src, _fb.__file__, 'exec'), _fb.__dict__, _ns)
     _fb.FeedbackController.transition = _ns['transition']
 else:
-    assert '%25600' in _src, 'feedback.py changed; recheck the line-wrap fix'
+    # Fixed in the repo: the audit moved to _transition (PR #32 / main), so nothing to patch.
+    assert '%25600' in inspect.getsource(_fb.FeedbackController._transition), 'feedback.py changed; recheck the line-wrap fix'
 
 # Same wrap bug in the crash model's line-clear tracker (crash_model.py _track): after the wrap it marked the
 # clear counts unknown for the rest of the game, so the crash model assumed the worst case from lap ~8.
