@@ -592,3 +592,84 @@
 12808s input 1980000
 12808s checkpoint at input 1980001
 12840s input 1985000
+12874s input 1990000
+12874s checkpoint at input 1990001
+12907s input 1995000
+12940s input 2000000
+12940s checkpoint at input 2000001
+12972s input 2005000
+13005s input 2010000
+13005s checkpoint at input 2010001
+13038s input 2015000
+13070s input 2020000
+13070s checkpoint at input 2020001
+13103s input 2025000
+13136s input 2030000
+13136s checkpoint at input 2030001
+13169s input 2035000
+13202s input 2040000
+13202s checkpoint at input 2040001
+13235s input 2045000
+13268s input 2050000
+13268s checkpoint at input 2050001
+13301s input 2055000
+13333s input 2060000
+13333s checkpoint at input 2060001
+13366s input 2065000
+13399s input 2070000
+13399s checkpoint at input 2070001
+13432s input 2075000
+13465s input 2080000
+13465s checkpoint at input 2080001
+13498s input 2085000
+13531s input 2090000
+13531s checkpoint at input 2090001
+13564s input 2095000
+13596s input 2100000
+13596s checkpoint at input 2100001
+13630s input 2105000
+13663s input 2110000
+13663s checkpoint at input 2110001
+13697s input 2115000
+13730s input 2120000
+13730s checkpoint at input 2120001
+13763s input 2125000
+13793s input 2130000
+13793s checkpoint at input 2130001
+13825s input 2135000
+13858s input 2140000
+13858s checkpoint at input 2140001
+13891s input 2145000
+13924s input 2150000
+13924s checkpoint at input 2150001
+13956s input 2155000
+13989s input 2160000
+13989s checkpoint at input 2160001
+14022s input 2165000
+14054s input 2170000
+14054s checkpoint at input 2170001
+14087s input 2175000
+14120s input 2180000
+14120s checkpoint at input 2180001
+14153s input 2185000
+14186s input 2190000
+14186s checkpoint at input 2190001
+14218s input 2195000
+14251s input 2200000
+14251s checkpoint at input 2200001
+14285s input 2205000
+14318s input 2210000
+14318s checkpoint at input 2210001
+14351s input 2215000
+14383s input 2220000
+14383s checkpoint at input 2220001
+14415s input 2225000
+14448s input 2230000
+14448s checkpoint at input 2230001
+14481s input 2235000
+14514s input 2240000
+14514s checkpoint at input 2240001
+14546s input 2245000
+14579s input 2250000
+14579s checkpoint at input 2250001
+{"proof": "/data/out/seed4997/part1/cases/seed-4997.json", "verified": true, "level": 143, "result": {"level": 143, "lines": 351, "score": 999999, "placements": 64913, "frames": 2246659, "over": true}, "placements": 64913, "wall_seconds": 14593.241645812988}
