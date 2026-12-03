@@ -75,11 +75,14 @@ end
 -- image, not from RAM, so it lags RAM by the real render delay and is blank while the box
 -- is hidden with Select. "Lit" = not (near) black; at glitched late-level palettes a block
 -- may be only a faint highlight pixel.
+-- One getScreenBuffer() call returns the same last completed frame that getPixel(x, y) reads
+-- (index y*256+x+1); 1,024 separate getPixel calls per frame made the emulator ~9x slower.
 local function previewSamples()
   local bits = {}
+  local screen = emu.getScreenBuffer()
   for y = 112, 143 do
     for x = 192, 223 do
-      local c = emu.getPixel(x, y)
+      local c = screen[y * 256 + x + 1]
       local sum = ((c >> 16) & 255) + ((c >> 8) & 255) + (c & 255)
       bits[#bits + 1] = sum > 12 and "1" or "0"
     end

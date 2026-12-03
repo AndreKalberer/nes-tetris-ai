@@ -32,7 +32,7 @@ push() {  # push small result files to branch bench-results of the repo (retry o
 
 # Status line every 5 min in the Render log (status.sh).
 ( sleep 60; while true; do bash "$PF/status.sh"; sleep 300; done ) &
-( while true; do sleep 1800; for s in $SEEDS; do [ -f "$DATA/out/seed$s/live.json" ] && cp "$DATA/out/seed$s/live.json" "$DATA/results/live-$s.json"; done; push; done ) &
+( while true; do sleep 1800; bash "$PF/status.sh" > "$DATA/results/status-$(hostname).txt" 2>&1; for s in $SEEDS; do [ -f "$DATA/out/seed$s/live.json" ] && cp "$DATA/out/seed$s/live.json" "$DATA/results/live-$s.json"; done; push; done ) &
 
 for SEED in $SEEDS; do
   D="$DATA/out/seed$SEED"; export RESUME_DIR="$D"; mkdir -p "$D"
@@ -59,13 +59,15 @@ for SEED in $SEEDS; do
   CASE=$(ls "$D"/part*/cases/seed-$SEED-case.json | tail -n 1); INP=$(ls "$D"/part*/cases/seed-$SEED.json | tail -n 1)
   cp "$CASE" "$DATA/results/seed-$SEED-case.json"; gzip -c "$INP" > "$DATA/results/seed-$SEED-inputs.json.gz"
   # Replay from power-on in a fresh emulator; the game only counts if this passes.
+  # Default: skipped here (VERIFY=1 to run it on Render); the proof is pushed and checked on a cloud machine.
+  if [ "${VERIFY:-0}" = 1 ]; then
   log "seed $SEED replay verification start"
   # verify_resume.py = verify_batch's exact check, with checkpoints so a restart doesn't lose hours.
   until [ -f "$DATA/results/seed-$SEED-verify/report.json" ]; do
     (cd /app && VRESUME="$D/vresume" MESEN_EXE="$MESEN" NES_MESEN_EXE="$MESEN" python "$PF/verify_resume.py" "$INP" "$DATA/results/seed-$SEED-verify" 0) >> "$DATA/results/seed-$SEED-verify.log" 2>&1 || sleep 30
     vt=$((${vt:-0}+1)); [ $vt -ge 5 ] && break
   done; vt=0
-  tail -n 5 "$DATA/results/seed-$SEED-verify.log" | tee -a "$DATA/worker.log"
+  fi
   push; log "seed $SEED finished"
 done
 log "all seeds done; idle (shut this service down)"
