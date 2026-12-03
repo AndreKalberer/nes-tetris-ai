@@ -59,8 +59,8 @@ for SEED in $SEEDS; do
   CASE=$(ls "$D"/part*/cases/seed-$SEED-case.json | tail -n 1); INP=$(ls "$D"/part*/cases/seed-$SEED.json | tail -n 1)
   cp "$CASE" "$DATA/results/seed-$SEED-case.json"; gzip -c "$INP" > "$DATA/results/seed-$SEED-inputs.json.gz"
   # Replay from power-on in a fresh emulator; the game only counts if this passes.
-  # Default: skipped here (VERIFY=1 to run it on Render); the proof is pushed and checked on a cloud machine.
-  if [ "${VERIFY:-0}" = 1 ]; then
+  # Default: run here on the same Mesen build that played (VERIFY=0 skips it); about an hour per game.
+  if [ "${VERIFY:-1}" = 1 ]; then
   log "seed $SEED replay verification start"
   # verify_resume.py = verify_batch's exact check, with checkpoints so a restart doesn't lose hours.
   until [ -f "$DATA/results/seed-$SEED-verify/report.json" ]; do
