@@ -31,7 +31,7 @@ push() {  # push small result files to branch bench-results of the repo (retry o
 }
 
 # Progress line every 5 min in the Render log: last checkpoint (inputs = frames since power-on, peak level) + CPU load.
-( while true; do sleep 300; for s in $SEEDS; do m="$DATA/out/seed$s/ckpt/meta.json"; [ -f "$m" ] && echo "$(date -u +%FT%TZ) progress seed $s $(python -c "import json;d=json.load(open('$m'));print('frames',d['inputs'],'placements',d['placements'],'peak_level',d['peak_level'],'ckpt',d['time_utc'])") load $(cut -d' ' -f1-3 /proc/loadavg)"; done; done ) &
+( sleep 60; while true; for s in $SEEDS; do m="$DATA/out/seed$s/ckpt/meta.json"; [ -f "$m" ] && echo "$(date -u +%FT%TZ) progress seed $s $(python -c "import json;d=json.load(open('$m'));print('frames',d['inputs'],'placements',d['placements'],'peak_level',d['peak_level'],'ckpt',d['time_utc'])") load $(cut -d' ' -f1-3 /proc/loadavg)"; done; echo "$(date -u +%FT%TZ) status $(ls $DATA/out/seed*/ 2>/dev/null | tr '\n' ' ') | $(tail -c 300 $(ls -t $DATA/out/seed*/part*.log 2>/dev/null | head -n 1) 2>/dev/null | tr '\n' ' ') | $(ps -eo pcpu,comm --sort=-pcpu | head -n 4 | tr '\n' ' ')"; sleep 300; done ) &
 ( while true; do sleep 1800; for s in $SEEDS; do [ -f "$DATA/out/seed$s/live.json" ] && cp "$DATA/out/seed$s/live.json" "$DATA/results/live-$s.json"; done; push; done ) &
 
 for SEED in $SEEDS; do
