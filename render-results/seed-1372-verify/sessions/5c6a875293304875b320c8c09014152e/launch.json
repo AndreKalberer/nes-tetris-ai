@@ -1,0 +1,41 @@
+{
+  "command": [
+    "/opt/mesen/Mesen",
+    "--testRunner",
+    "--timeout=43200",
+    "--enableStdout",
+    "--doNotSaveSettings",
+    "--debug.scriptwindow.allowioosaccess=true",
+    "--debug.scriptwindow.scripttimeout=35",
+    "--nes.region=Ntsc",
+    "--nes.rampoweronstate=AllZeros",
+    "--nes.randomizecpuppualignment=false",
+    "--nes.randomizemapperpoweronstate=false",
+    "--nes.ppuextrascanlinesbeforenmi=0",
+    "--nes.ppuextrascanlinesafternmi=0",
+    "--nes.removespritelimit=false",
+    "--nes.enablehdpacks=false",
+    "--emulation.runaheadframes=0",
+    "/data/results/seed-1372-verify/sessions/5c6a875293304875b320c8c09014152e/entry.lua",
+    "/opt/rom/Tetris.nes"
+  ],
+  "identity": {
+    "executable_sha256": "591edd92cce95f32706ec4ae023a734896b3a2ae7b8075d8029c6ff469fcbf52",
+    "core_sha256": "a058a40d1fa9a4fc15d155f88bec0d32749ef8cca3ba12191bf49c32d69cf730",
+    "database_sha256": "7eee6516f351ccc7db286587917bec415a1d8042ff5ef87c279f38200a3418dd",
+    "bridge_sha256": "c483c863ba9e724928db1bbe7dd28c87474443eda10dda0721fcf66921e6eeba",
+    "profile": [
+      "--nes.region=Ntsc",
+      "--nes.rampoweronstate=AllZeros",
+      "--nes.randomizecpuppualignment=false",
+      "--nes.randomizemapperpoweronstate=false",
+      "--nes.ppuextrascanlinesbeforenmi=0",
+      "--nes.ppuextrascanlinesafternmi=0",
+      "--nes.removespritelimit=false",
+      "--nes.enablehdpacks=false",
+      "--emulation.runaheadframes=0"
+    ]
+  },
+  "rom_sha256": "acab10f2dbad4d4ef5d56b31cd4cea208bb6e2e2c5dba5eb339d711ec04e3535",
+  "affinity": 2
+}

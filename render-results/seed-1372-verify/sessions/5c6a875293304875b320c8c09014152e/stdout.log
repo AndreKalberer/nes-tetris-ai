@@ -1,0 +1,24 @@
+------------------------------------------------------
+Loading rom: Tetris.nes
+File CRC32: 0x6D72C53A
+------------------------------------------------------
+[DB] Initialized - 10655 games in DB
+PRG CRC32: 0x943DFBBE
+PRG+CHR CRC32: 0x1394F57E
+[iNes] Mapper: 1 Sub: 0
+[iNes] PRG ROM: 32 KB
+[iNes] CHR ROM: 16 KB
+[iNes] Mirroring: Horizontal
+[iNes] Battery: No
+[DB] Game found in database
+[DB] Mapper: 1  Sub: 5
+[DB] System : NesNtsc
+[DB] Board: NES-SEROM
+[DB] Chip: MMC1B1
+[DB] Mirroring: Horizontal
+[DB] PRG ROM: 32 KB
+[DB] CHR ROM: 16 KB
+[DB] Battery: No
+[DB] Database info will be used instead of file header.
+[Input] 2 NES controllers connected
+[CPU] Uninitialized memory read: $0750
