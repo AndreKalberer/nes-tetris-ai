@@ -1,0 +1,22 @@
+{
+  "scope": "Verification throughput only; not a playing-strength or live-training speed claim",
+  "parallel": {
+    "workers": 1,
+    "wall_seconds": 0.26656102389097214,
+    "verified": false,
+    "rows": [
+      {
+        "index": 0,
+        "path": "/data/out/seed31000/part4/cases/seed-31000.json",
+        "verified": false,
+        "error": "ValueError('Replay game, core executable, bridge or settings profile differs')",
+        "backend": "MesenGame",
+        "traceback": "Traceback (most recent call last):\n  File \"/app/nes-bot/nes_original/verify_batch.py\", line 52, in verify_group\n    final=game.load_replay(record)\n  File \"/app/nes-bot/nes_original/mesen.py\", line 847, in load_replay\n    raise ValueError('Replay game, core executable, bridge or settings profile differs')\nValueError: Replay game, core executable, bridge or settings profile differs\n",
+        "wall_seconds": 0.06304420530796051,
+        "pid": 88,
+        "cpu_mask": 1
+      }
+    ]
+  },
+  "verified": false
+}
