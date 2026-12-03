@@ -589,3 +589,43 @@
 19734s input 1970000
 19734s checkpoint at input 1970001
 19785s input 1975000
+19835s input 1980000
+19835s checkpoint at input 1980001
+19886s input 1985000
+19935s input 1990000
+19935s checkpoint at input 1990001
+19987s input 1995000
+20038s input 2000000
+20038s checkpoint at input 2000001
+20087s input 2005000
+20133s input 2010000
+20133s checkpoint at input 2010001
+20165s input 2015000
+20196s input 2020000
+20196s checkpoint at input 2020001
+20227s input 2025000
+20259s input 2030000
+20259s checkpoint at input 2030001
+20290s input 2035000
+20323s input 2040000
+20323s checkpoint at input 2040001
+20354s input 2045000
+20385s input 2050000
+20385s checkpoint at input 2050001
+20417s input 2055000
+20448s input 2060000
+20448s checkpoint at input 2060001
+20480s input 2065000
+20511s input 2070000
+20511s checkpoint at input 2070001
+20542s input 2075000
+20573s input 2080000
+20573s checkpoint at input 2080001
+20605s input 2085000
+20636s input 2090000
+20636s checkpoint at input 2090001
+20667s input 2095000
+20698s input 2100000
+20698s checkpoint at input 2100001
+20729s input 2105000
+{"proof": "/data/out/seed7394/part1/cases/seed-7394.json", "verified": false, "error": "SuspectedCrash('rom_nmi_counter_stalled; diagnostics=/data/results/seed-7394-verify/sessions/8665db542d324ef899e8fc61b6d6c752')", "traceback": "Traceback (most recent call last):\n  File \"/app/render/verify_resume.py\", line 105, in <module>\n    game.step(inputs[index])\n    ~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 703, in step\n    self._step_raw(buttons)\n    ~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 553, in _step_raw\n    self._wat

@@ -1,0 +1,7 @@
+{
+  "proof": "/data/out/seed7394/part1/cases/seed-7394.json",
+  "verified": false,
+  "error": "SuspectedCrash('rom_nmi_counter_stalled; diagnostics=/data/results/seed-7394-verify/sessions/8665db542d324ef899e8fc61b6d6c752')",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/render/verify_resume.py\", line 105, in <module>\n    game.step(inputs[index])\n    ~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 703, in step\n    self._step_raw(buttons)\n    ~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 553, in _step_raw\n    self._watchdog(before)\n    ~~~~~~~~~~~~~~^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 575, in _watchdog\n    raise SuspectedCrash(f'{reason}; diagnostics={self.session_dir}')\nnes_original.mesen.SuspectedCrash: rom_nmi_counter_stalled; diagnostics=/data/results/seed-7394-verify/sessions/8665db542d324ef899e8fc61b6d6c752\n",
+  "wall_seconds": 20753.002051591873
+}
