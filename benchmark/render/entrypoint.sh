@@ -14,6 +14,7 @@ MAX_FRAMES=${MAX_FRAMES:-100000000}
 [ "$MAX_FRAMES" = 200000 ] && [ -f "$PF/seeds-test.txt" ] && SEEDS=$(cat "$PF/seeds-test.txt")
 mkdir -p "$DATA/out" "$DATA/results" /opt/jit
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$DATA/worker.log"; }
+log "start; mesen $(sha256sum $MESEN | cut -c1-16) core $(sha256sum /opt/mesen/MesenCore.so | cut -c1-16)"
 
 push() {  # push this worker's result files to its own branch bench-results-<first seed> (no races between workers)
   [ -n "$GH_TOKEN" ] || return 0
