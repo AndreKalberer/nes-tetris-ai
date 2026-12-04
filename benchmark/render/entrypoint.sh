@@ -16,6 +16,12 @@ mkdir -p "$DATA/out" "$DATA/results" /opt/jit
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$DATA/worker.log"; }
 log "start; mesen $(sha256sum $MESEN | cut -c1-16) core $(sha256sum /opt/mesen/MesenCore.so | cut -c1-16)"
 
+vdone() {  # verify finished? A Mesen crash/kill (MesenFault) is retried from the verify checkpoint; keep the failed report aside.
+  local R="$1/report.json"; [ -f "$R" ] || return 1
+  if grep -q '"verified": false' "$R" && grep -q 'MesenFault' "$R"; then mv "$R" "$1/report-fault-$(date +%s).json"; return 1; fi
+  return 0
+}
+
 push() {  # push this worker's result files to its own branch bench-results-<first seed> (no races between workers)
   [ -n "$GH_TOKEN" ] || return 0
   set -- $SEEDS; B="bench-results-$1"; R="$DATA/pushrepo-$B"
@@ -40,7 +46,7 @@ if [ -n "$VERIFY_SEED" ]; then
     gunzip -c "$DATA/vo/render-results/seed-$VERIFY_SEED-inputs.json.gz" > "$INP"
     cp -r "$DATA/vo/render-results/." "$DATA/results/"  # keep every file already on the branch
   fi
-  until [ -f "$DATA/results/seed-$VERIFY_SEED-verify/report.json" ]; do
+  until vdone "$DATA/results/seed-$VERIFY_SEED-verify"; do
     (cd /app && VRESUME="$D/vresume" MESEN_EXE="$MESEN" NES_MESEN_EXE="$MESEN" python "$PF/verify_resume.py" "$INP" "$DATA/results/seed-$VERIFY_SEED-verify" 0) >> "$DATA/results/seed-$VERIFY_SEED-verify.log" 2>&1 || sleep 30
     tail -n 5 "$DATA/results/seed-$VERIFY_SEED-verify.log"
     vt=$((${vt:-0}+1)); [ $vt -ge 5 ] && break
@@ -81,7 +87,7 @@ for SEED in $SEEDS; do
   if [ "${VERIFY:-1}" = 1 ]; then
   log "seed $SEED replay verification start"
   # verify_resume.py = verify_batch's exact check, with checkpoints so a restart doesn't lose hours.
-  until [ -f "$DATA/results/seed-$SEED-verify/report.json" ]; do
+  until vdone "$DATA/results/seed-$SEED-verify"; do
     (cd /app && VRESUME="$D/vresume" MESEN_EXE="$MESEN" NES_MESEN_EXE="$MESEN" python "$PF/verify_resume.py" "$INP" "$DATA/results/seed-$SEED-verify" 0) >> "$DATA/results/seed-$SEED-verify.log" 2>&1 || sleep 30
     vt=$((${vt:-0}+1)); [ $vt -ge 5 ] && break
   done; vt=0
