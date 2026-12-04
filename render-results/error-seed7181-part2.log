@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/app/render/play3.py", line 237, in <module>
+    main()
+    ~~~~^^
+  File "/app/nes-bot/nes_original/endurance.py", line 306, in main
+    rows = evaluate(output/'cases', seeds=args.seeds, runtime=True, config=config,
+                    max_frames=args.max_frames, target_level=args.target_level, game_factory=factory,
+    ...<6 lines>...
+                    stall_rescue_primary_frames=args.stall_rescue_primary_frames,
+                    stop_on_success=args.stop_on_success)
+  File "/app/render/play3.py", line 204, in evaluate
+    record = game.replay()
+  File "/app/nes-bot/nes_original/endurance.py", line 259, in replay
+    return super().replay()
+           ~~~~~~~~~~~~~~^^
+  File "/app/nes-bot/nes_original/mesen.py", line 822, in replay
+    input_hex=self.inputs.hex(), placements=self.placements, fingerprint=self.fingerprint(),
+                                                                         ~~~~~~~~~~~~~~~~^^
+  File "/app/nes-bot/nes_original/mesen.py", line 815, in fingerprint
+    screen_sha256=hashlib.sha256(self.screen().tobytes()).hexdigest(),
+                                 ~~~~~~~~~~~^^
+  File "/app/nes-bot/nes_original/mesen.py", line 809, in screen
+    path = self._capture().with_suffix('.argb')
+           ~~~~~~~~~~~~~^^
+  File "/app/nes-bot/nes_original/mesen.py", line 805, in _capture
+    raise MesenFault('Screen capture timeout')
+nes_original.mesen.MesenFault: Screen capture timeout

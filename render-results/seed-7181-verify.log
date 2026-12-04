@@ -1,0 +1,87 @@
+53s input 10000
+53s checkpoint at input 10001
+84s input 15000
+115s input 20000
+115s checkpoint at input 20001
+146s input 25000
+177s input 30000
+177s checkpoint at input 30001
+207s input 35000
+239s input 40000
+239s checkpoint at input 40001
+269s input 45000
+300s input 50000
+300s checkpoint at input 50001
+331s input 55000
+362s input 60000
+362s checkpoint at input 60001
+393s input 65000
+424s input 70000
+424s checkpoint at input 70001
+455s input 75000
+486s input 80000
+486s checkpoint at input 80001
+516s input 85000
+544s input 90000
+544s checkpoint at input 90001
+574s input 95000
+605s input 100000
+605s checkpoint at input 100001
+636s input 105000
+667s input 110000
+667s checkpoint at input 110001
+698s input 115000
+729s input 120000
+729s checkpoint at input 120001
+760s input 125000
+791s input 130000
+791s checkpoint at input 130001
+822s input 135000
+853s input 140000
+853s checkpoint at input 140001
+884s input 145000
+914s input 150000
+914s checkpoint at input 150001
+945s input 155000
+977s input 160000
+977s checkpoint at input 160001
+1007s input 165000
+1038s input 170000
+1038s checkpoint at input 170001
+1069s input 175000
+1100s input 180000
+1100s checkpoint at input 180001
+1131s input 185000
+1162s input 190000
+1162s checkpoint at input 190001
+1193s input 195000
+1224s input 200000
+1224s checkpoint at input 200001
+1251s input 205000
+1280s input 210000
+1280s checkpoint at input 210001
+1311s input 215000
+1341s input 220000
+1341s checkpoint at input 220001
+1368s input 225000
+1397s input 230000
+1397s checkpoint at input 230001
+1428s input 235000
+1459s input 240000
+1459s checkpoint at input 240001
+1489s input 245000
+1520s input 250000
+1520s checkpoint at input 250001
+1551s input 255000
+1582s input 260000
+1582s checkpoint at input 260001
+1610s input 265000
+1641s input 270000
+1641s checkpoint at input 270001
+1672s input 275000
+1703s input 280000
+1703s checkpoint at input 280001
+1734s input 285000
+1765s input 290000
+1765s checkpoint at input 290001
+1795s input 295000
