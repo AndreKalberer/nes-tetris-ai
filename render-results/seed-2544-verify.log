@@ -2509,3 +2509,73 @@ resumed from ckpt at input 6980001
 8946s input 8355000
 8977s input 8360000
 8977s checkpoint at input 8360001
+9009s input 8365000
+9041s input 8370000
+9041s checkpoint at input 8370001
+9073s input 8375000
+9107s input 8380000
+9107s checkpoint at input 8380001
+9139s input 8385000
+9172s input 8390000
+9172s checkpoint at input 8390001
+9206s input 8395000
+9240s input 8400000
+9240s checkpoint at input 8400001
+9273s input 8405000
+9306s input 8410000
+9306s checkpoint at input 8410001
+9339s input 8415000
+9372s input 8420000
+9372s checkpoint at input 8420001
+9405s input 8425000
+9438s input 8430000
+9438s checkpoint at input 8430001
+9471s input 8435000
+9503s input 8440000
+9503s checkpoint at input 8440001
+9536s input 8445000
+9569s input 8450000
+9569s checkpoint at input 8450001
+9602s input 8455000
+9635s input 8460000
+9635s checkpoint at input 8460001
+9668s input 8465000
+9698s input 8470000
+9698s checkpoint at input 8470001
+9731s input 8475000
+9764s input 8480000
+9764s checkpoint at input 8480001
+9796s input 8485000
+9829s input 8490000
+9829s checkpoint at input 8490001
+9862s input 8495000
+9894s input 8500000
+9894s checkpoint at input 8500001
+9927s input 8505000
+9959s input 8510000
+9959s checkpoint at input 8510001
+9993s input 8515000
+10027s input 8520000
+10027s checkpoint at input 8520001
+10060s input 8525000
+10093s input 8530000
+10093s checkpoint at input 8530001
+10127s input 8535000
+10159s input 8540000
+10159s checkpoint at input 8540001
+10192s input 8545000
+10225s input 8550000
+10225s checkpoint at input 8550001
+10258s input 8555000
+10292s input 8560000
+10292s checkpoint at input 8560001
+10325s input 8565000
+10358s input 8570000
+10358s checkpoint at input 8570001
+10391s input 8575000
+10425s input 8580000
+10425s checkpoint at input 8580001
+10459s input 8585000
+10492s input 8590000
+10492s checkpoint at input 8590001
+{"proof": "/data/out/seed2544/part1/cases/seed-2544.json", "verified": true, "level": 29, "result": {"level": 29, "lines": 21519, "score": 999999, "placements": 245831, "frames": 8589016, "over": true}, "placements": 245831, "wall_seconds": 10505.370141744614}
