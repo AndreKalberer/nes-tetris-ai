@@ -1,0 +1,7 @@
+{
+  "proof": "/data/out/seed2544/part1/cases/seed-2544.json",
+  "verified": false,
+  "error": "MesenFault('Mesen exited -9; session=/data/results/seed-2544-verify/sessions/6218bfae42a644f1a5e74a6a155375cb')",
+  "traceback": "Traceback (most recent call last):\n  File \"/app/render/verify_resume.py\", line 105, in <module>\n    game.step(inputs[index])\n    ~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 703, in step\n    self._step_raw(buttons)\n    ~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 517, in _step_raw\n    self._wait_request(sequence)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 436, in _wait_request\n    raise MesenFault(f'Mesen exited {self._process.returncode}; session={self.session_dir}')\nnes_original.mesen.MesenFault: Mesen exited -9; session=/data/results/seed-2544-verify/sessions/6218bfae42a644f1a5e74a6a155375cb\n",
+  "wall_seconds": 43200.35095047951
+}
