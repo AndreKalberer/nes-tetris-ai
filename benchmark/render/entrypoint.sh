@@ -84,6 +84,9 @@ for SEED in $SEEDS; do
   cp "$CASE" "$DATA/results/seed-$SEED-case.json"; gzip -c "$INP" > "$DATA/results/seed-$SEED-inputs.json.gz"
   # Replay from power-on in a fresh emulator; the game only counts if this passes.
   # Default: run here on the same Mesen build that played (VERIFY=0 skips it); about an hour per game.
+  # VERIFY_MIN_LAPS=N: only verify a record game (laps >= N); others just push their proof and idle.
+  LAPS=$(python -c "import json,sys;print(json.load(open(sys.argv[1])).get('laps',0))" "$CASE" 2>/dev/null || echo 0)
+  if [ -n "$VERIFY_MIN_LAPS" ] && [ "$LAPS" -lt "$VERIFY_MIN_LAPS" ]; then log "seed $SEED ended at $LAPS laps (< $VERIFY_MIN_LAPS): no replay check"; VERIFY=0; fi
   if [ "${VERIFY:-1}" = 1 ]; then
   log "seed $SEED replay verification start"
   # verify_resume.py = verify_batch's exact check, with checkpoints so a restart doesn't lose hours.
