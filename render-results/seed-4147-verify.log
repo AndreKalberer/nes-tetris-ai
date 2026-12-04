@@ -1,0 +1,88 @@
+25s input 5000
+54s input 10000
+54s checkpoint at input 10001
+85s input 15000
+115s input 20000
+115s checkpoint at input 20001
+146s input 25000
+177s input 30000
+177s checkpoint at input 30001
+208s input 35000
+238s input 40000
+238s checkpoint at input 40001
+269s input 45000
+300s input 50000
+300s checkpoint at input 50001
+331s input 55000
+361s input 60000
+361s checkpoint at input 60001
+392s input 65000
+423s input 70000
+423s checkpoint at input 70001
+451s input 75000
+482s input 80000
+482s checkpoint at input 80001
+512s input 85000
+543s input 90000
+543s checkpoint at input 90001
+573s input 95000
+604s input 100000
+604s checkpoint at input 100001
+635s input 105000
+665s input 110000
+665s checkpoint at input 110001
+693s input 115000
+724s input 120000
+724s checkpoint at input 120001
+755s input 125000
+786s input 130000
+786s checkpoint at input 130001
+816s input 135000
+847s input 140000
+847s checkpoint at input 140001
+878s input 145000
+908s input 150000
+908s checkpoint at input 150001
+939s input 155000
+969s input 160000
+969s checkpoint at input 160001
+1000s input 165000
+1031s input 170000
+1031s checkpoint at input 170001
+1062s input 175000
+1093s input 180000
+1093s checkpoint at input 180001
+1123s input 185000
+1152s input 190000
+1152s checkpoint at input 190001
+1183s input 195000
+1213s input 200000
+1213s checkpoint at input 200001
+1241s input 205000
+1272s input 210000
+1272s checkpoint at input 210001
+1303s input 215000
+1333s input 220000
+1333s checkpoint at input 220001
+1364s input 225000
+1394s input 230000
+1394s checkpoint at input 230001
+1425s input 235000
+1455s input 240000
+1455s checkpoint at input 240001
+1486s input 245000
+1516s input 250000
+1516s checkpoint at input 250001
+1546s input 255000
+1577s input 260000
+1577s checkpoint at input 260001
+1607s input 265000
+1638s input 270000
+1638s checkpoint at input 270001
+1669s input 275000
+1700s input 280000
+1700s checkpoint at input 280001
+1730s input 285000
+1761s input 290000
+1761s checkpoint at input 290001
+1793s input 295000
