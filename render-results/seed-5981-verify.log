@@ -2230,3 +2230,26 @@
 43174s input 7440000
 43175s checkpoint at input 7440001
 {"proof": "/data/out/seed5981/part1/cases/seed-5981.json", "verified": false, "error": "MesenFault('Mesen exited -9; session=/data/results/seed-5981-verify/sessions/cc3e4990f9494351b8c0b8fefbbc880e')", "traceback": "Traceback (most recent call last):\n  File \"/app/render/verify_resume.py\", line 105, in <module>\n    game.step(inputs[index])\n    ~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 703, in step\n    self._step_raw(buttons)\n    ~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 517, in _step_raw\n    self._wait_request(sequen
+resumed from ckpt at input 7440001
+32s input 7445000
+63s input 7450000
+63s checkpoint at input 7450001
+94s input 7455000
+124s input 7460000
+124s checkpoint at input 7460001
+155s input 7465000
+186s input 7470000
+186s checkpoint at input 7470001
+217s input 7475000
+245s input 7480000
+245s checkpoint at input 7480001
+275s input 7485000
+305s input 7490000
+305s checkpoint at input 7490001
+336s input 7495000
+365s input 7500000
+365s checkpoint at input 7500001
+396s input 7505000
+427s input 7510000
+427s checkpoint at input 7510001
+{"proof": "/data/out/seed5981/part1/cases/seed-5981.json", "verified": true, "level": 160, "result": {"level": 160, "lines": 9384, "score": 999999, "placements": 215495, "frames": 7504448, "over": true}, "placements": 215495, "wall_seconds": 431.7788231372833}

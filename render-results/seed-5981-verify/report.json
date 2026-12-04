@@ -1,7 +1,15 @@
 {
   "proof": "/data/out/seed5981/part1/cases/seed-5981.json",
-  "verified": false,
-  "error": "MesenFault('Mesen exited -9; session=/data/results/seed-5981-verify/sessions/cc3e4990f9494351b8c0b8fefbbc880e')",
-  "traceback": "Traceback (most recent call last):\n  File \"/app/render/verify_resume.py\", line 105, in <module>\n    game.step(inputs[index])\n    ~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 703, in step\n    self._step_raw(buttons)\n    ~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 517, in _step_raw\n    self._wait_request(sequence)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 436, in _wait_request\n    raise MesenFault(f'Mesen exited {self._process.returncode}; session={self.session_dir}')\nnes_original.mesen.MesenFault: Mesen exited -9; session=/data/results/seed-5981-verify/sessions/cc3e4990f9494351b8c0b8fefbbc880e\n",
-  "wall_seconds": 43200.31184029579
+  "verified": true,
+  "level": 160,
+  "result": {
+    "level": 160,
+    "lines": 9384,
+    "score": 999999,
+    "placements": 215495,
+    "frames": 7504448,
+    "over": true
+  },
+  "placements": 215495,
+  "wall_seconds": 431.7788231372833
 }
