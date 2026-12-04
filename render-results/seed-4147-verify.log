@@ -2252,3 +2252,90 @@
 {"proof": "/data/out/seed4147/part1/cases/seed-4147.json", "verified": false, "error": "MesenFault('Mesen exited -9; session=/data/results/seed-4147-verify/sessions/88e690c6e8e3472590a77efe145383f0')", "traceback": "Traceback (most recent call last):\n  File \"/app/render/verify_resume.py\", line 105, in <module>\n    game.step(inputs[index])\n    ~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 703, in step\n    self._step_raw(buttons)\n    ~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/app/nes-bot/nes_original/mesen.py\", line 517, in _step_raw\n    self._wait_request(sequen
 resumed from ckpt at input 7500001
 32s input 7505000
+63s input 7510000
+63s checkpoint at input 7510001
+94s input 7515000
+124s input 7520000
+124s checkpoint at input 7520001
+156s input 7525000
+187s input 7530000
+187s checkpoint at input 7530001
+219s input 7535000
+249s input 7540000
+249s checkpoint at input 7540001
+281s input 7545000
+311s input 7550000
+311s checkpoint at input 7550001
+342s input 7555000
+373s input 7560000
+373s checkpoint at input 7560001
+404s input 7565000
+435s input 7570000
+435s checkpoint at input 7570001
+466s input 7575000
+498s input 7580000
+498s checkpoint at input 7580001
+529s input 7585000
+560s input 7590000
+560s checkpoint at input 7590001
+591s input 7595000
+621s input 7600000
+621s checkpoint at input 7600001
+653s input 7605000
+684s input 7610000
+684s checkpoint at input 7610001
+715s input 7615000
+746s input 7620000
+746s checkpoint at input 7620001
+776s input 7625000
+807s input 7630000
+807s checkpoint at input 7630001
+838s input 7635000
+869s input 7640000
+869s checkpoint at input 7640001
+900s input 7645000
+931s input 7650000
+931s checkpoint at input 7650001
+962s input 7655000
+993s input 7660000
+993s checkpoint at input 7660001
+1024s input 7665000
+1055s input 7670000
+1055s checkpoint at input 7670001
+1085s input 7675000
+1116s input 7680000
+1116s checkpoint at input 7680001
+1147s input 7685000
+1177s input 7690000
+1177s checkpoint at input 7690001
+1208s input 7695000
+1239s input 7700000
+1239s checkpoint at input 7700001
+1270s input 7705000
+1301s input 7710000
+1301s checkpoint at input 7710001
+1329s input 7715000
+1359s input 7720000
+1359s checkpoint at input 7720001
+1390s input 7725000
+1421s input 7730000
+1421s checkpoint at input 7730001
+1452s input 7735000
+1483s input 7740000
+1483s checkpoint at input 7740001
+1514s input 7745000
+1545s input 7750000
+1545s checkpoint at input 7750001
+1576s input 7755000
+1606s input 7760000
+1606s checkpoint at input 7760001
+1637s input 7765000
+1668s input 7770000
+1668s checkpoint at input 7770001
+1699s input 7775000
+1730s input 7780000
+1730s checkpoint at input 7780001
+1761s input 7785000
+1791s input 7790000
+1791s checkpoint at input 7790001
+1822s input 7795000
