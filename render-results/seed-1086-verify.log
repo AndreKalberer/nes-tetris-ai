@@ -2024,3 +2024,75 @@
 39599s input 6750000
 39599s checkpoint at input 6750001
 39627s input 6755000
+39654s input 6760000
+39654s checkpoint at input 6760001
+39682s input 6765000
+39710s input 6770000
+39710s checkpoint at input 6770001
+39738s input 6775000
+39765s input 6780000
+39765s checkpoint at input 6780001
+39793s input 6785000
+39820s input 6790000
+39820s checkpoint at input 6790001
+39848s input 6795000
+39876s input 6800000
+39876s checkpoint at input 6800001
+39903s input 6805000
+39931s input 6810000
+39931s checkpoint at input 6810001
+39959s input 6815000
+39987s input 6820000
+39987s checkpoint at input 6820001
+40015s input 6825000
+40042s input 6830000
+40042s checkpoint at input 6830001
+40071s input 6835000
+40099s input 6840000
+40099s checkpoint at input 6840001
+40126s input 6845000
+40154s input 6850000
+40154s checkpoint at input 6850001
+40182s input 6855000
+40209s input 6860000
+40209s checkpoint at input 6860001
+40237s input 6865000
+40264s input 6870000
+40264s checkpoint at input 6870001
+40292s input 6875000
+40320s input 6880000
+40320s checkpoint at input 6880001
+40348s input 6885000
+40376s input 6890000
+40376s checkpoint at input 6890001
+40404s input 6895000
+40432s input 6900000
+40432s checkpoint at input 6900001
+40459s input 6905000
+40487s input 6910000
+40487s checkpoint at input 6910001
+40515s input 6915000
+40543s input 6920000
+40543s checkpoint at input 6920001
+40571s input 6925000
+40599s input 6930000
+40599s checkpoint at input 6930001
+40626s input 6935000
+40656s input 6940000
+40656s checkpoint at input 6940001
+40684s input 6945000
+40712s input 6950000
+40712s checkpoint at input 6950001
+40740s input 6955000
+40768s input 6960000
+40768s checkpoint at input 6960001
+40795s input 6965000
+40823s input 6970000
+40823s checkpoint at input 6970001
+40852s input 6975000
+40880s input 6980000
+40880s checkpoint at input 6980001
+40907s input 6985000
+40935s input 6990000
+40935s checkpoint at input 6990001
+{"proof": "/data/out/seed1086/part1/cases/seed-1086.json", "verified": true, "level": 236, "result": {"level": 236, "lines": 3427, "score": 999999, "placements": 200602, "frames": 6993276, "over": true}, "placements": 200602, "wall_seconds": 40963.62056803703}
