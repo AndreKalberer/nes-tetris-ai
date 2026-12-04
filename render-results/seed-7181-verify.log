@@ -2508,3 +2508,90 @@ resumed from ckpt at input 7480001
 5414s input 8360000
 5414s checkpoint at input 8360001
 5445s input 8365000
+5476s input 8370000
+5476s checkpoint at input 8370001
+5507s input 8375000
+5538s input 8380000
+5538s checkpoint at input 8380001
+5569s input 8385000
+5600s input 8390000
+5600s checkpoint at input 8390001
+5631s input 8395000
+5662s input 8400000
+5662s checkpoint at input 8400001
+5693s input 8405000
+5724s input 8410000
+5724s checkpoint at input 8410001
+5755s input 8415000
+5786s input 8420000
+5786s checkpoint at input 8420001
+5817s input 8425000
+5848s input 8430000
+5848s checkpoint at input 8430001
+5879s input 8435000
+5910s input 8440000
+5910s checkpoint at input 8440001
+5942s input 8445000
+5972s input 8450000
+5972s checkpoint at input 8450001
+6003s input 8455000
+6034s input 8460000
+6034s checkpoint at input 8460001
+6065s input 8465000
+6096s input 8470000
+6096s checkpoint at input 8470001
+6125s input 8475000
+6156s input 8480000
+6156s checkpoint at input 8480001
+6187s input 8485000
+6218s input 8490000
+6218s checkpoint at input 8490001
+6249s input 8495000
+6280s input 8500000
+6280s checkpoint at input 8500001
+6311s input 8505000
+6342s input 8510000
+6342s checkpoint at input 8510001
+6373s input 8515000
+6404s input 8520000
+6404s checkpoint at input 8520001
+6436s input 8525000
+6467s input 8530000
+6467s checkpoint at input 8530001
+6496s input 8535000
+6525s input 8540000
+6525s checkpoint at input 8540001
+6556s input 8545000
+6587s input 8550000
+6587s checkpoint at input 8550001
+6618s input 8555000
+6649s input 8560000
+6649s checkpoint at input 8560001
+6680s input 8565000
+6711s input 8570000
+6711s checkpoint at input 8570001
+6742s input 8575000
+6773s input 8580000
+6773s checkpoint at input 8580001
+6804s input 8585000
+6833s input 8590000
+6833s checkpoint at input 8590001
+6864s input 8595000
+6895s input 8600000
+6895s checkpoint at input 8600001
+6927s input 8605000
+6958s input 8610000
+6958s checkpoint at input 8610001
+6989s input 8615000
+7020s input 8620000
+7020s checkpoint at input 8620001
+7051s input 8625000
+7082s input 8630000
+7082s checkpoint at input 8630001
+7113s input 8635000
+7144s input 8640000
+7144s checkpoint at input 8640001
+7176s input 8645000
+7207s input 8650000
+7207s checkpoint at input 8650001
+7238s input 8655000
