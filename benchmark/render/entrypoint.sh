@@ -54,6 +54,8 @@ if [ -n "$VERIFY_SEED" ]; then
   push; log "seed $VERIFY_SEED verify-only finished"; log "all seeds done; idle (shut this service down)"; sleep infinity
 fi
 
+# Save this machine's exact Mesen build next to the results, so a proof can be replay-checked on any computer.
+mkdir -p "$DATA/results" && tar -C /opt -czf "$DATA/results/mesen-build-$(sha256sum $MESEN | cut -c1-12).tgz" mesen 2>/dev/null
 # Status line every 5 min in the Render log (status.sh).
 ( sleep 60; while true; do bash "$PF/status.sh"; sleep 300; done ) &
 ( while true; do sleep 1800; bash "$PF/status.sh" > "$DATA/results/status-$(hostname).txt" 2>&1; for s in $SEEDS; do [ -f "$DATA/out/seed$s/live.json" ] && cp "$DATA/out/seed$s/live.json" "$DATA/results/live-$s.json"; done; push; done ) &
