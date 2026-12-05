@@ -4895,3 +4895,15 @@ resumed from ckpt at input 14830001
 9027s input 16300000
 9027s checkpoint at input 16300001
 9058s input 16305000
+9089s input 16310000
+9089s checkpoint at input 16310001
+9120s input 16315000
+9150s input 16320000
+9150s checkpoint at input 16320001
+9180s input 16325000
+9211s input 16330000
+9211s checkpoint at input 16330001
+9242s input 16335000
+9273s input 16340000
+9273s checkpoint at input 16340001
+{"proof": "/data/out/seed4147/part1/cases/seed-4147.json", "verified": true, "level": 86, "result": {"level": 86, "lines": 7684, "score": 999999, "placements": 467245, "frames": 16336603, "over": true}, "placements": 467245, "wall_seconds": 9280.696186304092}
