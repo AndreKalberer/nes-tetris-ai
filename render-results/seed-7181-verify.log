@@ -3863,3 +3863,40 @@ resumed from ckpt at input 7480001
 32439s input 12875000
 32468s input 12880000
 32468s checkpoint at input 12880001
+32496s input 12885000
+32524s input 12890000
+32524s checkpoint at input 12890001
+32553s input 12895000
+32581s input 12900000
+32581s checkpoint at input 12900001
+32610s input 12905000
+32639s input 12910000
+32639s checkpoint at input 12910001
+32667s input 12915000
+32695s input 12920000
+32695s checkpoint at input 12920001
+32724s input 12925000
+32752s input 12930000
+32752s checkpoint at input 12930001
+32782s input 12935000
+32810s input 12940000
+32810s checkpoint at input 12940001
+32839s input 12945000
+32868s input 12950000
+32868s checkpoint at input 12950001
+32897s input 12955000
+32926s input 12960000
+32926s checkpoint at input 12960001
+32955s input 12965000
+32984s input 12970000
+32984s checkpoint at input 12970001
+33013s input 12975000
+33042s input 12980000
+33042s checkpoint at input 12980001
+33071s input 12985000
+33099s input 12990000
+33099s checkpoint at input 12990001
+33128s input 12995000
+33157s input 13000000
+33157s checkpoint at input 13000001
+{"proof": "/data/out/seed7181/part7/cases/seed-7181.json", "verified": true, "level": 123, "result": {"level": 123, "lines": 20696, "score": 999999, "placements": 371777, "frames": 12994904, "over": true}, "placements": 371777, "wall_seconds": 33172.0134665966}
