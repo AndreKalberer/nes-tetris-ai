@@ -1,3 +1,3 @@
-2026-12-06T06:55:24Z status seed7505 part1.log (0 bytes): 
-2026-12-06T06:55:24Z status seed7505 ckpt: frames 10178191 placements 291039 peak 8527 at 2026-12-06T06:50:37Z | files: ckpt ckpt.old part1 part1.log | log: 
-2026-12-06T06:55:24Z status load 3.75 2.92 2.73 top: 81.1 16:30:47 Mesen;24.6 16:31:31 python; 0.0 16:31:31 bash; 0.0 16:31:31 bash;
+2026-12-06T07:25:26Z status seed7505 part1.log (47398 bytes): 420, 2978888440], "absolute_lines": 119580, "frames": 10440912, "max_frames": 100000000, "progress": {"raw_level": 60, "level_cycles": 34, "absolute_level": 8764, "raw_lines": 17180, "line_counter_cycles": 4, "absolute_lines": 119580}, "predictions": 5636583, "prediction_misses": 0, "resumes": 0}]} 
+2026-12-06T07:25:26Z status seed7505 ckpt: frames 10435987 placements 298566 peak 8748 at 2026-12-06T07:15:38Z | files: DONE ckpt ckpt.old part1 part1.log | log: s": 10440912, "max_frames": 100000000, "progress": {"raw_level": 60, "level_cycles": 34, "absolute_level": 8764, "raw_lines": 17180, "line_counter_cycles": 4, "absolute_lines": 119580}, "predictions": 5636583, "prediction_misses": 0, "resumes": 0}]} 
+2026-12-06T07:25:26Z status load 1.01 1.29 1.95 top:  0.0 17:01:33 bash; 0.0 17:01:33 bash; 0.0 17:01:33 bash; 0.0 08:27 sleep;
