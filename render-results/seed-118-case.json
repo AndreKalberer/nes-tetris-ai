@@ -1,0 +1,406 @@
+{
+  "seed": 118,
+  "level": 149,
+  "lines": 1438,
+  "score": 999999,
+  "backend": "JournaledGame",
+  "placements": 3631,
+  "success": false,
+  "over": true,
+  "error": null,
+  "censored": false,
+  "observed_fault": null,
+  "fault_reproduced": false,
+  "termination_kind": "top_out",
+  "exact_ram_rgb_replay": false,
+  "controller": {
+    "plans": 7262,
+    "planning_seconds": 111.46263885997178,
+    "planning_overruns": 3494,
+    "busy_frames": 0,
+    "extra_idle_frames": 3995,
+    "runtime_latency_charged": true,
+    "target_misses": 5,
+    "first_frame": true,
+    "first_frame_spawns": 3631,
+    "proposal_board_differences": 0,
+    "board_audit_failures": 0,
+    "top_boundary_locks": 0,
+    "piece_type_differences": 0,
+    "action_interface": "Native feedback targets; approximate proposal features",
+    "reaction_frames": 0,
+    "late_plan": "retarget",
+    "late_checks": 3494,
+    "late_replans": 0,
+    "preview_giveups": 0,
+    "blind_first": true,
+    "blind_starts": 3631,
+    "blind_replans": 3630,
+    "blind_unresolved": 0,
+    "miss_log": [
+      {
+        "level": 45,
+        "placements": 1014,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            0,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            4,
+            1,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 50,
+        "placements": 1125,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            8,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            12,
+            0,
+            12
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            12
+          ],
+          [
+            "plan",
+            6,
+            2,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 114,
+        "placements": 2731,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            8,
+            18
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            18,
+            0,
+            17
+          ],
+          [
+            "replan_overrun",
+            1
+          ],
+          [
+            "late",
+            6,
+            3,
+            18
+          ],
+          [
+            "plan",
+            6,
+            3,
+            18,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 148,
+        "placements": 3576,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 5,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            3,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            4,
+            1,
+            10,
+            1,
+            10
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            4,
+            2,
+            10
+          ],
+          [
+            "plan",
+            4,
+            2,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 149,
+        "placements": 3627,
+        "landed": [
+          6,
+          9
+        ],
+        "target": [
+          7,
+          8
+        ],
+        "elapsed": 5,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            8,
+            5,
+            9
+          ],
+          [
+            "replan",
+            1,
+            false,
+            5,
+            1,
+            9,
+            7,
+            8
+          ]
+        ]
+      }
+    ],
+    "hide_box": true,
+    "hide_presses": 0,
+    "navigation_frames": 48,
+    "horizontal_change_period": 1,
+    "horizontal_pulse_period": 2,
+    "rotation_period": 4,
+    "no_softdrop_at_1g": false,
+    "no_softdrop_levels": [
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      250,
+      251,
+      252,
+      254
+    ],
+    "nonactive_input": 0,
+    "nonactive_input_frames": 55493,
+    "stall_rescue_input": 1,
+    "stall_rescue_after": 120,
+    "stall_rescue_attempts": 0,
+    "stall_rescue_frames": 0,
+    "stall_rescue_fallback_input": 128,
+    "stall_rescue_primary_frames": 8,
+    "stall_rescue_fallback_activations": 0,
+    "stall_rescue_fallback_frames": 0
+  },
+  "case_state": "replay_check_skipped",
+  "start_level": 18,
+  "target_level": 1000000000,
+  "target_reached": false,
+  "peak_level": 149,
+  "laps": 0,
+  "points": 23586260,
+  "lap_points": [],
+  "absolute_lines": 1438,
+  "frames": 122802,
+  "max_frames": 100000000,
+  "progress": {
+    "raw_level": 149,
+    "level_cycles": 0,
+    "absolute_level": 149,
+    "raw_lines": 1438,
+    "line_counter_cycles": 0,
+    "absolute_lines": 1438
+  },
+  "predictions": 67307,
+  "prediction_misses": 0,
+  "resumes": 0
+}
