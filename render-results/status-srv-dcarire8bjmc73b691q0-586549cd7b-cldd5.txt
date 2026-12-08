@@ -1,4 +1,4 @@
-2026-12-08T01:54:05Z status seed5213 part1.log (0 bytes): 
-2026-12-08T01:54:05Z status seed5213 part2.log (0 bytes): 
-2026-12-08T01:54:05Z status seed5213 ckpt: frames 5558160 placements 159463 peak 4704 at 2026-12-08T01:50:05Z | files: ckpt ckpt.old load-33.lua part1 part1.log part2 part2.log resumes.log | log: 
-2026-12-08T01:54:05Z status load 2.47 2.49 2.53 top: 82.4 05:29:11 Mesen;23.8 05:30:20 python; 0.0 05:30:20 bash; 0.0 05:30:20 bash;
+2026-12-08T02:24:07Z status seed5213 part1.log (0 bytes): 
+2026-12-08T02:24:07Z status seed5213 part2.log (33884 bytes): 99760, 1607228940], "absolute_lines": 66018, "frames": 5733884, "max_frames": 100000000, "progress": {"raw_level": 239, "level_cycles": 18, "absolute_level": 4847, "raw_lines": 14818, "line_counter_cycles": 2, "absolute_lines": 66018}, "predictions": 3086386, "prediction_misses": 0, "resumes": 1}]} 
+2026-12-08T02:24:07Z status seed5213 ckpt: frames 5724536 placements 164601 peak 4829 at 2026-12-08T02:15:05Z | files: DONE ckpt ckpt.old load-33.lua part1 part1.log part2 part2.log resumes.log | log: es": 5733884, "max_frames": 100000000, "progress": {"raw_level": 239, "level_cycles": 18, "absolute_level": 4847, "raw_lines": 14818, "line_counter_cycles": 2, "absolute_lines": 66018}, "predictions": 3086386, "prediction_misses": 0, "resumes": 1}]} 
+2026-12-08T02:24:07Z status load 1.00 1.56 2.12 top:  0.0 06:00:22 bash; 0.0 06:00:22 bash; 0.0 06:00:25 bash; 0.0 06:30 sleep;
