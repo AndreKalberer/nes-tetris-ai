@@ -1,0 +1,2775 @@
+{
+  "seed": 868,
+  "level": 235,
+  "lines": 12576,
+  "score": 999999,
+  "backend": "JournaledGame",
+  "placements": 95478,
+  "success": false,
+  "over": true,
+  "error": null,
+  "censored": false,
+  "observed_fault": null,
+  "fault_reproduced": false,
+  "termination_kind": "top_out",
+  "exact_ram_rgb_replay": false,
+  "controller": {
+    "plans": 190956,
+    "planning_seconds": 1685.909044382126,
+    "planning_overruns": 47850,
+    "busy_frames": 0,
+    "extra_idle_frames": 47981,
+    "runtime_latency_charged": true,
+    "target_misses": 59,
+    "first_frame": true,
+    "first_frame_spawns": 95478,
+    "proposal_board_differences": 0,
+    "board_audit_failures": 0,
+    "top_boundary_locks": 1,
+    "piece_type_differences": 0,
+    "action_interface": "Native feedback targets; approximate proposal features",
+    "reaction_frames": 0,
+    "late_plan": "retarget",
+    "late_checks": 47847,
+    "late_replans": 0,
+    "preview_giveups": 0,
+    "blind_first": true,
+    "blind_starts": 95478,
+    "blind_replans": 95477,
+    "blind_unresolved": 0,
+    "miss_log": [
+      {
+        "level": 115,
+        "placements": 2761,
+        "landed": [
+          2,
+          8
+        ],
+        "target": [
+          1,
+          8
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            8,
+            8,
+            8
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            8,
+            1,
+            8
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            8
+          ],
+          [
+            "plan",
+            6,
+            2,
+            8,
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "level": 235,
+        "placements": 6825,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            8,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 48,
+        "placements": 9468,
+        "landed": [
+          2,
+          7
+        ],
+        "target": [
+          1,
+          7
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            7,
+            8,
+            5
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            4,
+            1,
+            7
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            4
+          ],
+          [
+            "plan",
+            6,
+            2,
+            4,
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "level": 128,
+        "placements": 11485,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            6,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            12,
+            0,
+            12
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            12
+          ],
+          [
+            "plan",
+            6,
+            2,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 189,
+        "placements": 13095,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            6,
+            13
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            13,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            13
+          ],
+          [
+            "plan",
+            6,
+            2,
+            13,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 189,
+        "placements": 13914,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            9,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            10
+          ],
+          [
+            "plan",
+            6,
+            2,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 189,
+        "placements": 14180,
+        "landed": [
+          2,
+          8
+        ],
+        "target": [
+          1,
+          8
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            8,
+            8,
+            8
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            8,
+            1,
+            8
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            8
+          ],
+          [
+            "plan",
+            6,
+            2,
+            8,
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "level": 78,
+        "placements": 18616,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 13,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            8,
+            17
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            17,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 126,
+        "placements": 19828,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            8,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            12,
+            0,
+            12
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            12
+          ],
+          [
+            "plan",
+            6,
+            2,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 183,
+        "placements": 23262,
+        "landed": [
+          2,
+          5
+        ],
+        "target": [
+          1,
+          5
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            7,
+            7,
+            5
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            4,
+            1,
+            5
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            4
+          ],
+          [
+            "plan",
+            6,
+            2,
+            4,
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "level": 215,
+        "placements": 24053,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            0,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            4,
+            1,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 50,
+        "placements": 26327,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            4,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            4,
+            1,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 74,
+        "placements": 26917,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            8,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            12,
+            0,
+            12
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            12
+          ],
+          [
+            "plan",
+            6,
+            2,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 74,
+        "placements": 26933,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            7,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            12,
+            0,
+            12
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            12
+          ],
+          [
+            "plan",
+            6,
+            2,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 107,
+        "placements": 29291,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            6,
+            13
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            13,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            13
+          ],
+          [
+            "plan",
+            6,
+            2,
+            13,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 217,
+        "placements": 32490,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            9,
+            15
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            15,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            15
+          ],
+          [
+            "plan",
+            6,
+            2,
+            15,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 234,
+        "placements": 32933,
+        "landed": [
+          2,
+          16
+        ],
+        "target": [
+          1,
+          16
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            9,
+            15
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            15,
+            1,
+            16
+          ]
+        ]
+      },
+      {
+        "level": 117,
+        "placements": 38390,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 13,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            9,
+            17
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            17,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 141,
+        "placements": 38998,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            6,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            12,
+            0,
+            12
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            12
+          ],
+          [
+            "plan",
+            6,
+            2,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 188,
+        "placements": 40172,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            5,
+            13
+          ],
+          [
+            "replan",
+            1,
+            false,
+            5,
+            1,
+            13,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 201,
+        "placements": 40496,
+        "landed": [
+          2,
+          3
+        ],
+        "target": [
+          1,
+          3
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            2,
+            6,
+            0
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            3,
+            1,
+            3
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            3
+          ],
+          [
+            "plan",
+            6,
+            2,
+            3,
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "level": 204,
+        "placements": 40574,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            5,
+            14
+          ],
+          [
+            "replan",
+            1,
+            false,
+            5,
+            1,
+            14,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            5,
+            2,
+            14
+          ],
+          [
+            "plan",
+            5,
+            2,
+            14,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 254,
+        "placements": 41818,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            9,
+            17
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            17,
+            0,
+            17
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            17
+          ],
+          [
+            "plan",
+            6,
+            2,
+            17,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 42,
+        "placements": 44929,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            7,
+            13
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            13,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            13
+          ],
+          [
+            "plan",
+            6,
+            2,
+            13,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 45,
+        "placements": 44987,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            9,
+            15
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            15,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            15
+          ],
+          [
+            "plan",
+            6,
+            2,
+            15,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 52,
+        "placements": 45184,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            6,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            10
+          ],
+          [
+            "plan",
+            6,
+            2,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 60,
+        "placements": 45386,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            9,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 78,
+        "placements": 45814,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            9,
+            17
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            17,
+            0,
+            17
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            17
+          ],
+          [
+            "plan",
+            6,
+            2,
+            17,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 109,
+        "placements": 46597,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            9,
+            17
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            17,
+            0,
+            17
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            17
+          ],
+          [
+            "plan",
+            6,
+            2,
+            17,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 234,
+        "placements": 49715,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            8,
+            13
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            13,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            13
+          ],
+          [
+            "plan",
+            6,
+            2,
+            13,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 235,
+        "placements": 49949,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            7,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 154,
+        "placements": 56127,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 13,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            8,
+            17
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            17,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 179,
+        "placements": 56760,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 13,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            9,
+            17
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            17,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 189,
+        "placements": 57113,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            5,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            5,
+            1,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 189,
+        "placements": 57121,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            1,
+            16
+          ],
+          [
+            "replan",
+            1,
+            false,
+            4,
+            1,
+            15,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 58,
+        "placements": 62129,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            8,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            10
+          ],
+          [
+            "plan",
+            6,
+            2,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 71,
+        "placements": 62441,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 13,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            6,
+            11
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            11,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 128,
+        "placements": 63869,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            6,
+            14
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            14,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            14
+          ],
+          [
+            "plan",
+            6,
+            2,
+            14,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 143,
+        "placements": 65258,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            6,
+            13
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            13,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            13
+          ],
+          [
+            "plan",
+            6,
+            2,
+            13,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 143,
+        "placements": 65326,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            7,
+            14
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            14,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            14
+          ],
+          [
+            "plan",
+            6,
+            2,
+            14,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 159,
+        "placements": 66657,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 13,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            8,
+            17
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            17,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 162,
+        "placements": 66724,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            8,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 202,
+        "placements": 67724,
+        "landed": [
+          3,
+          12
+        ],
+        "target": [
+          2,
+          12
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            8,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            12,
+            2,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 91,
+        "placements": 71355,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            4,
+            12
+          ],
+          [
+            "replan",
+            1,
+            false,
+            4,
+            1,
+            12,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 107,
+        "placements": 73420,
+        "landed": [
+          2,
+          0
+        ],
+        "target": [
+          1,
+          0
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            2,
+            9,
+            3
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            3,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "level": 117,
+        "placements": 74014,
+        "landed": [
+          5,
+          0
+        ],
+        "target": [
+          5,
+          1
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            2,
+            9,
+            3
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            3,
+            5,
+            1
+          ]
+        ]
+      },
+      {
+        "level": 128,
+        "placements": 74274,
+        "landed": [
+          1,
+          12
+        ],
+        "target": [
+          0,
+          12
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            11,
+            5,
+            11
+          ],
+          [
+            "replan",
+            1,
+            false,
+            5,
+            1,
+            11,
+            0,
+            12
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            5,
+            2,
+            11
+          ],
+          [
+            "plan",
+            5,
+            2,
+            11,
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "level": 160,
+        "placements": 75084,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            6,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 200,
+        "placements": 76085,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            8,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            10
+          ],
+          [
+            "plan",
+            6,
+            2,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 61,
+        "placements": 79153,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 13,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            8,
+            15
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            15,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 61,
+        "placements": 79163,
+        "landed": [
+          1,
+          17
+        ],
+        "target": [
+          0,
+          17
+        ],
+        "elapsed": 13,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            18,
+            9,
+            17
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            17,
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "level": 108,
+        "placements": 82185,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 7,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            1,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            4,
+            1,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 213,
+        "placements": 84794,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            9,
+            15
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            15,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            15
+          ],
+          [
+            "plan",
+            6,
+            2,
+            15,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 100,
+        "placements": 90363,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            9,
+            15
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            15,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            15
+          ],
+          [
+            "plan",
+            6,
+            2,
+            15,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 218,
+        "placements": 93337,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            5,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            5,
+            1,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 235,
+        "placements": 94138,
+        "landed": [
+          2,
+          10
+        ],
+        "target": [
+          1,
+          10
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            10,
+            6,
+            10
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            10,
+            1,
+            10
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            6,
+            2,
+            10
+          ],
+          [
+            "plan",
+            6,
+            2,
+            10,
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 235,
+        "placements": 94363,
+        "landed": [
+          1,
+          13
+        ],
+        "target": [
+          0,
+          13
+        ],
+        "elapsed": 9,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            14,
+            5,
+            14
+          ],
+          [
+            "replan",
+            1,
+            false,
+            5,
+            1,
+            14,
+            0,
+            13
+          ],
+          [
+            "replan_overrun",
+            0
+          ],
+          [
+            "late",
+            5,
+            2,
+            14
+          ],
+          [
+            "plan",
+            5,
+            2,
+            14,
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "level": 235,
+        "placements": 95324,
+        "landed": [
+          2,
+          0
+        ],
+        "target": [
+          1,
+          0
+        ],
+        "elapsed": 11,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            2,
+            6,
+            1
+          ],
+          [
+            "replan",
+            1,
+            false,
+            6,
+            1,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "level": 235,
+        "placements": 95470,
+        "landed": [
+          3,
+          7
+        ],
+        "target": [
+          2,
+          4
+        ],
+        "elapsed": 5,
+        "dropping": false,
+        "trace": [
+          [
+            "plan",
+            5,
+            0,
+            7,
+            4,
+            7
+          ],
+          [
+            "replan",
+            1,
+            false,
+            4,
+            1,
+            7,
+            2,
+            4
+          ]
+        ]
+      }
+    ],
+    "hide_box": true,
+    "hide_presses": 256,
+    "navigation_frames": 48,
+    "horizontal_change_period": 1,
+    "horizontal_pulse_period": 2,
+    "rotation_period": 4,
+    "no_softdrop_at_1g": false,
+    "no_softdrop_levels": [
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      250,
+      251,
+      252,
+      254
+    ],
+    "nonactive_input": 0,
+    "nonactive_input_frames": 1536155,
+    "stall_rescue_input": 1,
+    "stall_rescue_after": 120,
+    "stall_rescue_attempts": 438,
+    "stall_rescue_frames": 929,
+    "stall_rescue_fallback_input": 128,
+    "stall_rescue_primary_frames": 8,
+    "stall_rescue_fallback_activations": 0,
+    "stall_rescue_fallback_frames": 0
+  },
+  "case_state": "replay_check_skipped",
+  "start_level": 18,
+  "target_level": 1000000000,
+  "target_reached": false,
+  "peak_level": 2795,
+  "laps": 10,
+  "points": 965917560,
+  "lap_points": [
+    101888120,
+    196457300,
+    284238180,
+    363778500,
+    435695660,
+    538056840,
+    633931040,
+    722470580,
+    802250380,
+    875593260
+  ],
+  "absolute_lines": 38176,
+  "frames": 3331049,
+  "max_frames": 100000000,
+  "progress": {
+    "raw_level": 235,
+    "level_cycles": 10,
+    "absolute_level": 2795,
+    "raw_lines": 12576,
+    "line_counter_cycles": 1,
+    "absolute_lines": 38176
+  },
+  "predictions": 1794887,
+  "prediction_misses": 0,
+  "resumes": 0
+}
