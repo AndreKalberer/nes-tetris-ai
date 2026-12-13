@@ -184,6 +184,35 @@ class ObservationContractTests(unittest.TestCase):
             self.assertEqual(record['result']['frames'], 5)
             self.assertEqual(games[1].loaded, record)
 
+    def audit_case(self, old_board, new_board, **after_changes):
+        c = self.entry_controller()
+        c.before = observation(5, board=old_board, placements=10)
+        first = observation(10, board=new_board, placements=11, **after_changes)
+        c.transition(observation(9, phase=5, board=new_board, placements=11), first)
+        self.assertEqual(c.stage, 'settle')
+        self.assertEqual(c.command(first), 0)
+        c.transition(first, observation(11, board=new_board, placements=11, **after_changes))
+        return c
+
+    def test_board_count_mismatch_mid_board_still_stops_the_bot(self):
+        old = np.zeros((20, 10), dtype=bool); new = old.copy(); new[18, :3] = True   # 3 cells, not 4
+        with self.assertRaisesRegex(AssertionError, 'accounting diverged'):
+            self.audit_case(old, new)
+
+    def test_board_count_mismatch_at_top_is_a_top_out_not_an_error(self):
+        old = np.zeros((20, 10), dtype=bool); old[2:, :9] = True
+        new = old.copy(); new[1, 4:6] = True       # piece overlapped the stack: fewer than 4 new cells
+        c = self.audit_case(old, new)
+        self.assertIsNone(c.stage)
+        self.assertEqual(c.top_out_audit_skips, 1)
+
+    def test_board_count_mismatch_on_game_over_frame_is_skipped(self):
+        old = np.zeros((20, 10), dtype=bool); new = old.copy(); new[18, :3] = True
+        c = self.entry_controller()
+        c.before = observation(5, board=old, placements=10)
+        c.transition(observation(9, phase=5, board=new, placements=11), observation(10, board=new, placements=11, phase=10, over=True))
+        self.assertEqual(c.top_out_audit_skips, 1)
+
 
 if __name__ == '__main__':
     unittest.main()
