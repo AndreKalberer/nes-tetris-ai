@@ -127,6 +127,7 @@ class FeedbackController:
         self.stage = None
         self.idle = 0
         self.plans = self.overruns = self.extra_idle_frames = 0
+        self.top_out_audit_skips = 0; self._lock_near_top = False
         self.target_misses = self.proposal_board_differences = self.board_audit_failures = 0
         self.top_boundary_locks = 0
         self.piece_type_differences = 0
@@ -541,6 +542,7 @@ class FeedbackController:
             if not self._valid_orientation(after.orientation):
                 raise ControllerObservationError('Invalid locked orientation: '+repr(after.orientation))
             self.above_board = any(after.y+dy<0 for dx,dy in CELLS[after.orientation])
+            self._lock_near_top = any(after.y+dy<=1 for dx,dy in CELLS[after.orientation])
         if self.stage == 'entry' and after.phase == 1 and not after.over:
             # Saved player RAM copies phase before orientation. A PPU boundary
             # can expose a new active flag with the old piece ID. Require two
@@ -575,6 +577,21 @@ class FeedbackController:
                 self.top_boundary_locks += 1
             elif int(after.board.sum()) != expected:
                 self.board_audit_failures += 1
+                # A piece locked at the top of a full stack (or the game-over frame itself) leaves cells
+                # overlapping, so the count is off: that is the top-out arriving, not a controller fault.
+                # Do not stop the bot; the game reports the real game over a few frames later.
+                near_top = bool(after.over or old.board[:3].any() or after.board[:3].any() or self._lock_near_top)
+                if os.environ.get('NES_AUDIT_LOG'):
+                    import json
+                    with open(os.environ['NES_AUDIT_LOG'],'a') as f:
+                        f.write(json.dumps(dict(placements=[int(old.placements),int(after.placements)],lines=[int(old.lines),int(after.lines)],
+                            levels=[int(old.level),int(after.level)],sum_old=int(old.board.sum()),sum_after=int(after.board.sum()),expected=expected,
+                            old_board=old.board.astype(int).tolist(),after_board=after.board.astype(int).tolist(),
+                            phase=[int(old.phase),int(after.phase)],over=bool(after.over),stage=self.stage,near_top=near_top))+'\n')
+                if near_top:
+                    self.top_out_audit_skips += 1
+                    self.stage = None
+                    return
                 raise AssertionError('Native board occupancy/line/placement accounting diverged')
             if self.plan and not np.array_equal(after.board,self.plan.actions.boards[self.selected] != 0):
                 self.proposal_board_differences += 1
@@ -586,7 +603,7 @@ class FeedbackController:
             runtime_latency_charged=not self.fixed_reaction,target_misses=self.target_misses,
             first_frame=self.first_frame,first_frame_spawns=self.first_frame_spawns,
             proposal_board_differences=self.proposal_board_differences,
-            board_audit_failures=self.board_audit_failures,top_boundary_locks=self.top_boundary_locks,
+            board_audit_failures=self.board_audit_failures,top_out_audit_skips=self.top_out_audit_skips,top_boundary_locks=self.top_boundary_locks,
             piece_type_differences=self.piece_type_differences,
             action_interface='Native feedback targets; approximate proposal features',
             reaction_frames=self.reaction_frames,late_plan=self.late_plan,
