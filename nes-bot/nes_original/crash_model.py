@@ -50,11 +50,14 @@ DOWN_OPTION = True
 
 # Zero-line locks without pushdown that the model rates fatal (piece classes).
 NEEDS_PUSHDOWN = {249: ('hZ','other'), 253: ('other',), 255: ('hZ','other')}
-# The native controller can start Down a little later than the proposal path
-# (charged planning latency). Over 199 real 249/253/255 locks the actual raw
-# pushdown was 0 (65%) or 1 (35%) below the prediction, never more, so a
-# prediction of 3 guarantees the model's raw >= 2.
-MIN_PREDICTED_PUSHDOWN = 3
+# The native controller can start Down later than the proposal path (charged planning
+# latency), so the real raw pushdown at a zero-line lock can fall well below the
+# prediction. Over 146 real Mesen games (Dec 2026) 30 ended in an NMI-stall crash, 28 of
+# them at a zero-line lock at 249-255 whose real raw pushdown was 0-2 although the
+# prediction was 3-5 (misses of 2-5). Raw < 2 skips the pushdown branch and shifts the
+# cycle count into a crash window. Crash rate per 253 zero-line decision by predicted
+# pushdown: 3: 0.85%, 4: 0.20%, 5: 0.06%, 6-9: 0 of ~7,800. So require 6.
+MIN_PREDICTED_PUSHDOWN = int(_os0.environ.get('NES_MIN_PUSHDOWN','6'))
 
 # Down at 1G only adds pushdown points, which shift crash timing. Keep it where
 # zero-line locks need pushdown.
@@ -155,13 +158,15 @@ def crash_map_alerts(observation,plan,counts=None):
             control = controls[i]
             kind = piece_class(control.orientation)
             pd = int(control.soft_points)
-            if (HIDE_BOX and max(model_crash_probability(row['pre_level'],int(observation.lines),0,pushdown_raw=x,
-                    piece_class=kind,next_box=False) for x in {pd,max(0,pd-1)})==0):
-                row['hide_box'] = True  # box hidden: safe without pushdown
-            elif kind in NEEDS_PUSHDOWN[row['pre_level']] and control.soft_points<MIN_PREDICTED_PUSHDOWN:
+            raws = {pd,max(0,pd-1)}
+            enough = pd>=MIN_PREDICTED_PUSHDOWN
+            if kind in NEEDS_PUSHDOWN[row['pre_level']] and not enough:
                 probability = 1.
-                detail = dict(piece_class=kind,predicted_pushdown=int(control.soft_points))
+                detail = dict(piece_class=kind,predicted_pushdown=pd)
                 alert = f'crash_map_zero_line_{kind}_no_pushdown_{row["pre_level"]}'
+            elif (HIDE_BOX and not enough and max(model_crash_probability(row['pre_level'],int(observation.lines),0,
+                    pushdown_raw=x,piece_class=kind,next_box=False) for x in raws)==0):
+                row['hide_box'] = True  # only for pieces that need no pushdown here
         if controls is not None:
             row['predicted_pushdown'] = int(controls[i].soft_points)
         row['alert'] = alert if probability>0 else None

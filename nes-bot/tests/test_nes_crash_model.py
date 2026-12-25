@@ -61,10 +61,13 @@ class CrashMapTest(unittest.TestCase):
 
     def test_zero_line_pushdown_rule(self):
         obs = observation(249,3232)
-        rows = crash_map_alerts(obs,plan([0,0,0,0],[control(orientation=17,soft_points=1),
+        rows = crash_map_alerts(obs,plan([0,0,0,0,0,0],[control(orientation=17,soft_points=1),
             control(orientation=2,soft_points=0),control(orientation=17,soft_points=2),
-            control(orientation=17,soft_points=3)]),counts=[0]*5)
-        self.assertEqual([r['alert'] is not None for r in rows],[True,False,True,False])
+            control(orientation=17,soft_points=3),control(orientation=17,soft_points=5),
+            control(orientation=17,soft_points=6)]),counts=[0]*5)
+        # Real Mesen crashes (Dec 2026): predicted 3-5 but raw pushdown 0-2 at the lock,
+        # so anything under 6 is alerted for pieces that need pushdown.
+        self.assertEqual([r['alert'] is not None for r in rows],[True,False,True,True,True,False])
 
     def test_prefers_unalerted_survivor(self):
         selector = CrashMapPrioritizer(Scores([1.,0.,5.]))   # best score is a fatal double within169
