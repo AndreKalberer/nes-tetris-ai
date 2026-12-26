@@ -27,12 +27,13 @@ OUT="$ROOT/runs/run-score-nextbox"; mkdir -p "$OUT"
 cd "$ROOT"
 export PYTHONPATH="$NES"
 # NES_PICTURE_DELAY=1 (Andre 2026-11-18): the bot only sees RAM that matches the picture on screen (one frame
-# behind) and predicts the falling piece's current frame from its own last input. A new piece is therefore seen
-# one frame after it spawns, so the first input comes 1 frame after spawn: projections use NES_SPAWN_SETTLE=1
-# (5-lap sim: 13/31 deaths vs 5/31 for the spawn-frame move; docs/LEGITIMACY.md). NES_BLIND_FIRST=1 now only
-# matters when the NEXT box is still hidden after a Select show.
+# behind) and predicts the falling piece's current frame from its own last input. NES_SPAWN_PREDICT=1 also predicts
+# the spawn frame, so with NES_BLIND_FIRST=1 every piece gets an input on the frame it spawns. The lookahead must
+# assume the same for the pieces that follow: NES_SPAWN_SETTLE=0. (1 was left over from before the spawn
+# prediction and made it judge tall stacks one frame too pessimistically; docs/LEGITIMACY.md.) With
+# NES_SPAWN_PREDICT=0 use NES_SPAWN_SETTLE=1.
 export NES_SPAWN_PREDICT=${NES_SPAWN_PREDICT:-1}
-export NES_HIDE_BOX=1 NES_FIRST_FRAME=1 NES_PICTURE_DELAY=${NES_PICTURE_DELAY:-1} NES_BLIND_FIRST=${NES_BLIND_FIRST:-1} NES_SPAWN_SETTLE=${NES_SPAWN_SETTLE:-1}
+export NES_HIDE_BOX=1 NES_FIRST_FRAME=1 NES_PICTURE_DELAY=${NES_PICTURE_DELAY:-1} NES_BLIND_FIRST=${NES_BLIND_FIRST:-1} NES_SPAWN_SETTLE=${NES_SPAWN_SETTLE:-0}
 export NES_RISK_BUDGET=17:.9,14:.5  # no risky crash-zone clears below a 14-row stack (fixes level-157 deaths)
 # numba bakes NES_SPAWN_SETTLE into its cache, so keep this bot's cache apart from the others.
 export NUMBA_CACHE_DIR=${NUMBA_CACHE_DIR:-"$ROOT/.numba-cache/settle$NES_SPAWN_SETTLE"}
