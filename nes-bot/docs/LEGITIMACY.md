@@ -83,6 +83,12 @@ prediction is made and the bot falls back to the 1-frame-late input. Tests: `tes
 contains no RAM index; the predicted frame matches the real spawn frame on engine games at levels 19-200).
 `NES_SPAWN_PREDICT=0` turns it off. Results need a fresh replay-verified real game.
 
+The lookahead uses `NES_SPAWN_SETTLE=0` with this, because the following pieces also get their first input on the spawn
+frame. The launcher kept `NES_SPAWN_SETTLE=1` from the delay-only bot until 2026-12-26, so real games planned as if every
+future piece lost a frame, while the unlimited sims already ran with 0. Sim restarts from the same 11,098 boards of 12+
+rows taken from real Mesen games (played until the stack was back to 6 rows, 70 pieces, or a top-out): 42 top-outs with
+1, 20 with 0. This changes only simulated future pieces; nothing new is read from the game.
+
 ## Still open (not fixed here, do not overstate)
 
 - The older nes-py path (`nes_original/env.py`, `OriginalGame`) still reads `$BF` and the timers from RAM. It is a development/simulation backend, not the Mesen gameplay path; do not use it for legitimacy claims.
