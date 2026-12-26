@@ -25,6 +25,14 @@ class HideBoxTest(unittest.TestCase):
         row = self.rows(3, 0)[0]
         self.assertTrue(row.get('hide_box'))
 
+    def test_zero_line_box_when_pushdown_may_fall_short(self):
+        hide = crash_model.hide_zero_line
+        for pd in range(3, 8):
+            self.assertFalse(hide(253, 'other', pd))   # hidden + short pushdown crashed 19 real games
+            self.assertTrue(hide(249, 'other', pd))    # hidden is safe at any pushdown
+            self.assertFalse(hide(255, 'other', pd))   # hidden + pushdown >= 2 is fatal
+        self.assertTrue(hide(255, 'other', 1))
+
 
 if __name__ == '__main__':
     unittest.main()
