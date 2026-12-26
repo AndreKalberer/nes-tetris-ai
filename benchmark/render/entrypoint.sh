@@ -6,7 +6,7 @@ DATA=${DATA:-/data}; NES=/app/nes-bot; W=$NES/nes_original/weights; PF=/app/rend
 MESEN=/opt/mesen/Mesen; export NES_ROM_PATH=/opt/rom/Tetris.nes
 export PYTHONPATH="$NES" FEED_DIR="$DATA/feed" CKPT_SECONDS=300
 # Same bot settings as nes-bot/tools/run-score-nextbox.sh (real-time play: planning time is charged as game frames).
-export NES_SPAWN_PREDICT=1 NES_HIDE_BOX=1 NES_FIRST_FRAME=1 NES_PICTURE_DELAY=1 NES_BLIND_FIRST=1 NES_SPAWN_SETTLE=1
+export NES_SPAWN_PREDICT=1 NES_HIDE_BOX=1 NES_FIRST_FRAME=1 NES_PICTURE_DELAY=1 NES_BLIND_FIRST=1 NES_SPAWN_SETTLE=0
 export NES_RISK_BUDGET=17:.9,14:.5 NUMBA_CACHE_DIR="$DATA/numba-cache" NUMBA_NUM_THREADS=3
 MAX_FRAMES=${MAX_FRAMES:-100000000}
 # Real Mesen seeds are menu-wait frames (0..32766). A SEEDS_FILE in the image overrides SEEDS.
