@@ -15,6 +15,8 @@ Earlier score-bot launchers (score50 through score-v8) were removed in November 
 weights files are still in `nes_original/weights/`, and the launchers are in git history
 (for example `git show 6d85b58:nes-bot/tools/run-score-v8.sh`).
 
+Scripts for the real-time benchmark games and replay checks are in [`benchmark/`](../../benchmark/README.md).
+
 ## Simulate and train
 
 | Tool | What it does |
